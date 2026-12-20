@@ -1,0 +1,22 @@
+.bnx-variant-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono-caption);
+  text-transform: uppercase;
+  color: var(--saddle-tan);
+}
+
+.bnx-variant-field select {
+  background: var(--rawhide-card);
+  color: var(--leather-espresso);
+  border: 1px solid rgba(34, 25, 18, 0.25);
+  padding: 11px 14px;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: normal;
+}

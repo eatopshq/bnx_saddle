@@ -1,0 +1,243 @@
+.bnx-story-hero {
+  position: relative;
+  height: clamp(320px, 50vh, 480px);
+  overflow: hidden;
+}
+
+.bnx-story-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.bnx-story-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(34, 25, 18, 0.9) 0%, rgba(34, 25, 18, 0.5) 60%, rgba(34, 25, 18, 0.2) 100%);
+  pointer-events: none;
+}
+
+.bnx-story-hero__content {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 var(--gutter-mobile) 32px;
+}
+
+@media (min-width: 640px) {
+  .bnx-story-hero__content {
+    padding: 0 var(--gutter) 48px;
+  }
+}
+
+.bnx-story-hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono-label);
+  color: var(--antique-brass);
+  text-transform: uppercase;
+}
+
+.bnx-story-hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 5vw, 48px);
+  color: var(--rawhide);
+  margin: 10px 0 0;
+}
+
+.bnx-story-copy {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px var(--gutter-mobile);
+}
+
+@media (min-width: 640px) {
+  .bnx-story-copy {
+    padding: 80px var(--gutter);
+  }
+}
+
+.bnx-story-copy__pull {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--leather-espresso);
+}
+
+.bnx-story-copy__body {
+  font-size: 16px;
+  line-height: 1.8;
+  opacity: 0.85;
+  margin-top: 28px;
+}
+
+.bnx-story-copy__heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  margin: 40px 0 12px;
+  color: var(--leather-espresso);
+}
+
+.bnx-story-trust {
+  background: var(--leather-espresso);
+  color: var(--rawhide);
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
+}
+
+@media (min-width: 640px) {
+  .bnx-story-trust {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+}
+
+.bnx-story-trust__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono-label);
+  color: var(--antique-brass);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.bnx-story-trust__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+}
+
+.bnx-story-trust__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.bnx-story-trust__body {
+  font-size: 14px;
+  opacity: 0.75;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.bnx-story-testimonials {
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
+}
+
+@media (min-width: 640px) {
+  .bnx-story-testimonials {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+}
+
+.bnx-story-testimonials__header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.bnx-story-testimonials__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-display-md);
+  margin: 10px 0 0;
+  color: var(--leather-espresso);
+}
+
+.bnx-story-testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+}
+
+.bnx-story-testimonials__more {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.bnx-story-workshop {
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
+}
+
+@media (min-width: 640px) {
+  .bnx-story-workshop {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+}
+
+.bnx-story-workshop__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono-label);
+  color: var(--antique-brass);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.bnx-story-workshop__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+}
+
+.bnx-story-workshop__photo {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bnx-story-marquee {
+  padding: 64px 0;
+  background: var(--rawhide-deep);
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .bnx-story-marquee {
+    padding: 96px 0;
+  }
+}
+
+.bnx-story-marquee__header {
+  padding: 0 var(--gutter-mobile);
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .bnx-story-marquee__header {
+    padding: 0 var(--gutter);
+  }
+}
+
+.bnx-story-marquee__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono-label);
+  color: var(--antique-brass);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.bnx-story-marquee__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-display-md);
+  margin: 0;
+  color: var(--leather-espresso);
+}

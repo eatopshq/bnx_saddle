@@ -1,0 +1,33 @@
+.bnx-trust-strip {
+  background: var(--leather-espresso);
+  color: var(--rawhide);
+  padding: 26px var(--gutter-mobile);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 56px;
+}
+
+@media (min-width: 640px) {
+  .bnx-trust-strip {
+    padding: 26px var(--gutter);
+  }
+}
+
+.bnx-trust-strip__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bnx-trust-strip__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--antique-brass);
+  display: inline-block;
+}

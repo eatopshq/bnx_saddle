@@ -1,0 +1,136 @@
+.bnx-policies {
+  padding-top: 48px;
+  padding-bottom: 64px;
+  display: flex;
+  gap: 56px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+@media (min-width: 640px) {
+  .bnx-policies {
+    padding-top: 64px;
+    padding-bottom: 96px;
+  }
+}
+
+.bnx-policies__nav {
+  flex: 1 1 160px;
+  position: sticky;
+  top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bnx-policies__nav a {
+  color: var(--leather-espresso);
+}
+
+.bnx-policies__nav a:hover {
+  color: var(--antique-brass);
+}
+
+.bnx-policies__main {
+  flex: 3 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.bnx-policies__section h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  margin: 0 0 16px;
+  color: var(--leather-espresso);
+  scroll-margin-top: 96px;
+}
+
+.bnx-policies__section p {
+  font-size: 15px;
+  line-height: 1.8;
+  opacity: 0.85;
+  margin: 0;
+}
+
+.bnx-policies__hint {
+  font-size: 14px;
+  opacity: 0.7;
+  margin: 0 0 20px !important;
+}
+
+.bnx-policies__faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bnx-policies__faq-item {
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.bnx-policies__faq-question {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  color: var(--leather-espresso);
+}
+
+.bnx-policies__faq-icon {
+  color: var(--antique-brass);
+}
+
+.bnx-policies__faq-answer {
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.8;
+  margin: 0 0 18px;
+}
+
+.bnx-policies__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+}
+
+.bnx-policies__form input,
+.bnx-policies__form textarea {
+  padding: 12px 14px;
+  border: 1px solid rgba(34, 25, 18, 0.25);
+  border-radius: 2px;
+  font-size: 14px;
+  background: var(--rawhide-card);
+  color: var(--leather-espresso);
+}
+
+.bnx-policies__form textarea {
+  resize: vertical;
+}
+
+.bnx-policies__form .bnx-button {
+  border: none;
+}
+
+.bnx-policies__confirm {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--antique-brass-hover);
+}
+
+.bnx-policies__error {
+  color: var(--oxblood);
+  font-size: 13.5px;
+}

@@ -1,0 +1,85 @@
+/*
+  BnX Saddlery design tokens.
+  Values sourced from the approved design export. Accent role (CTAs, hover
+  states, the buckstitch divider) follows the export's brass usage, not the
+  original teal spec — confirmed with client. Teal is kept for the one place
+  the export doesn't cover: visible keyboard focus rings (quality floor).
+*/
+
+:root {
+  /* Color — richer, more saturated take on the same leather/brass family.
+     Espresso runs darker for more contrast; brass runs warmer and more
+     vivid (a proper gold rather than khaki) so accents feel metallic
+     instead of dusty; teal and oxblood deepen into jewel tones so they
+     read as deliberate accents rather than diluted versions of brown. */
+  --leather-espresso: #1B120B;
+  --rawhide: #EAE0CF;
+  --rawhide-deep: #E4D7C0;   /* section band, one step darker than rawhide */
+  --rawhide-card: #F5EFE3;   /* card / input surface, one step lighter */
+  --saddle-tan: #8F5D33;
+  --antique-brass: #C6952E;
+  --antique-brass-hover: #A3721F;
+  --antique-brass-bright: #EAC26A; /* gradient highlights, shimmer, glow */
+  --antique-brass-text: #85591A;   /* AA-safe brass for small text on rawhide surfaces */
+  --buckstitch-teal: #167C76;
+  --buckstitch-teal-text: #0F615C; /* AA-safe small text on rawhide */
+  --oxblood: #7A2318;
+
+  --hairline: rgba(198, 149, 46, 0.35);   /* brass hairline, standard opacity */
+  --hairline-soft: rgba(198, 149, 46, 0.3);
+  --hairline-on-dark: rgba(198, 149, 46, 0.3);
+  --scrim-dark: rgba(27, 18, 11, 0.94);
+
+  /* Depth — warm leather-toned shadows instead of neutral black, so
+     elevation reads as part of the same material world as the palette. */
+  --shadow-sm: 0 1px 0 rgba(27, 16, 9, 0.5), 0 2px 6px rgba(27, 16, 9, 0.16);
+  --shadow-md: 0 2px 0 rgba(27, 16, 9, 0.35), 0 10px 24px rgba(27, 16, 9, 0.18);
+  --shadow-lg: 0 8px 32px rgba(27, 16, 9, 0.22), 0 2px 8px rgba(27, 16, 9, 0.14);
+  --shadow-glow-brass: 0 0 0 1px rgba(198, 149, 46, 0.45), 0 12px 40px rgba(198, 149, 46, 0.32);
+
+  --gradient-brass: linear-gradient(135deg, var(--antique-brass-bright) 0%, var(--antique-brass) 45%, var(--antique-brass-hover) 100%);
+  --gradient-espresso: linear-gradient(160deg, #241A11 0%, #130D08 100%);
+
+  /* Type families */
+  --font-display: 'Jost', 'Futura', 'Century Gothic', 'Avenir Next', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
+
+  /* Type scale — desktop */
+  --text-display-lg: clamp(38px, 6vw, 64px);
+  --text-display-md: clamp(28px, 4vw, 40px);
+  --text-display-sm: 28px;
+  --text-section: 28px;
+  --text-body-lg: 17px;
+  --text-body: 15px;
+  --text-mono-caption: 13px;
+
+  --leading-body: 1.6;
+  --leading-display: 1.05;
+
+  --tracking-mono-label: 0.15em;
+  --tracking-mono-caption: 0.06em;
+
+  /* Layout */
+  --page-max-width: 1280px;
+  --section-padding-desktop: 96px;
+  --section-padding-desktop-lg: 128px;
+  --gutter: 40px;
+  --gutter-mobile: 20px;
+
+  /* Radii */
+  --radius-structural: 3px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0.2, 0.2, 1);
+  --duration-fade: 0.9s;
+  --duration-hover: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fade: 0.01ms;
+    --duration-hover: 0.01ms;
+  }
+}

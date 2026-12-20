@@ -1,0 +1,37 @@
+.bnx-build-journal {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  /* Aligns to the same left edge as .container on wide viewports (where the
+     page content is centered at --page-max-width), instead of sitting flush
+     against the raw gutter and drifting out of alignment with the section
+     title above it. */
+  padding: 0 var(--gutter-mobile) 8px;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 640px) {
+  .bnx-build-journal {
+    padding-left: max(var(--gutter), calc((100vw - var(--page-max-width)) / 2 + var(--gutter)));
+    padding-right: max(var(--gutter), calc((100vw - var(--page-max-width)) / 2 + var(--gutter)));
+    padding-bottom: 8px;
+  }
+}
+
+.bnx-build-journal__item {
+  flex: none;
+}
+
+.bnx-build-journal__photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-structural);
+  overflow: hidden;
+}
+
+.bnx-build-journal__caption {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  margin-top: 10px;
+  color: var(--leather-espresso);
+}

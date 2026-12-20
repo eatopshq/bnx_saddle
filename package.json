@@ -1,0 +1,14 @@
+{
+  "name": "bnx-saddlery",
+  "private": true,
+  "type": "module",
+  "description": "Root package for Vercel — declares ESM for /api serverless functions and their dependencies. Frontend and server each have their own package.json.",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.0",
+    "cookie": "^2.0.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "nodemailer": "^9.0.3",
+    "pdfkit": "^0.20.2"
+  }
+}

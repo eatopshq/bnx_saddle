@@ -1,0 +1,79 @@
+.bnx-testimonial-card {
+  background: var(--rawhide-card);
+  border: 1px solid var(--hairline-soft);
+  padding: 28px;
+  border-radius: var(--radius-structural);
+}
+
+.bnx-testimonial-card__stars {
+  color: var(--antique-brass);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+}
+
+.bnx-testimonial-card__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--leather-espresso);
+  margin: 0 0 18px;
+}
+
+.bnx-testimonial-card__attribution {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bnx-testimonial-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+}
+
+.bnx-testimonial-card__name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--saddle-tan);
+}
+
+.bnx-testimonial-card__photo {
+  margin: -28px -28px 20px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-structural) var(--radius-structural) 0 0;
+}
+
+.bnx-testimonial-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+}
+
+.bnx-testimonial-card__source {
+  margin: -6px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1877f2;
+}
+
+.bnx-testimonial-card__source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bnx-testimonial-card__source a {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+}

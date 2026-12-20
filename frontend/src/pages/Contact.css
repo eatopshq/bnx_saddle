@@ -1,0 +1,200 @@
+.bnx-contact {
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 640px) {
+  .bnx-contact {
+    padding-top: 80px;
+    padding-bottom: 96px;
+  }
+}
+
+.bnx-contact__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono-label);
+  color: var(--antique-brass);
+  text-transform: uppercase;
+}
+
+.bnx-contact__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 4.5vw, 44px);
+  margin: 12px 0 40px;
+  color: var(--leather-espresso);
+}
+
+.bnx-contact__lead {
+  max-width: 560px;
+  margin: -24px 0 36px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--leather-espresso);
+  opacity: 0.75;
+}
+
+.bnx-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .bnx-contact__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .bnx-contact__lead { margin-top: -28px; }
+}
+
+.bnx-contact__card {
+  background: var(--rawhide-card);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(34, 25, 18, 0.06);
+}
+
+@media (max-width: 480px) {
+  .bnx-contact__card { padding: 20px 16px; }
+}
+
+.bnx-contact__form-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  margin: 0 0 4px;
+  color: var(--leather-espresso);
+}
+
+.bnx-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bnx-contact__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bnx-contact__form label span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--saddle-tan);
+}
+
+.bnx-contact__form input,
+.bnx-contact__form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid rgba(34, 25, 18, 0.22);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 15px;
+  background: var(--rawhide);
+  color: var(--leather-espresso);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.bnx-contact__form input::placeholder,
+.bnx-contact__form textarea::placeholder {
+  color: rgba(34, 25, 18, 0.4);
+}
+
+.bnx-contact__form input:focus,
+.bnx-contact__form textarea:focus {
+  outline: none;
+  background: var(--rawhide-card);
+  border-color: var(--antique-brass);
+  box-shadow: 0 0 0 3px rgba(176, 134, 55, 0.2);
+}
+
+.bnx-contact__form textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.bnx-contact__form .bnx-button {
+  border: none;
+  width: 100%;
+  justify-content: center;
+}
+
+.bnx-contact__error {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(110, 42, 32, 0.1);
+  border: 1px solid rgba(110, 42, 32, 0.3);
+  color: var(--oxblood);
+  font-size: 13.5px;
+}
+
+.bnx-contact__confirm {
+  text-align: center;
+  padding: 36px 12px;
+}
+
+.bnx-contact__confirm h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  margin: 14px 0 6px;
+}
+
+.bnx-contact__confirm p {
+  margin: 0;
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+.bnx-contact__tick {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  background: var(--buckstitch-teal);
+  color: var(--rawhide);
+}
+
+.bnx-contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--leather-espresso);
+}
+
+.bnx-contact__block {
+  background: var(--rawhide-card);
+  border: 1px solid var(--hairline-soft);
+  border-left: 3px solid var(--antique-brass);
+  border-radius: 6px;
+  padding: 16px 18px;
+  overflow-wrap: anywhere;
+}
+
+.bnx-contact__info a {
+  color: var(--antique-brass-hover);
+  font-weight: 500;
+}
+
+.bnx-contact__info a:hover { text-decoration: underline; }
+
+.bnx-contact__info-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--antique-brass);
+  margin-bottom: 6px;
+}

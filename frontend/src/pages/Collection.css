@@ -1,0 +1,387 @@
+.bnx-collection-header {
+  padding: 48px var(--gutter-mobile) 32px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+@media (min-width: 640px) {
+  .bnx-collection-header {
+    padding: 48px var(--gutter) 32px;
+  }
+}
+
+.bnx-collection-header__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono-label);
+  color: var(--antique-brass);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.bnx-collection-header__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0;
+  color: var(--leather-espresso);
+}
+
+.bnx-collection-header__intro {
+  font-size: 15px;
+  opacity: 0.7;
+  margin: 12px 0 0;
+  max-width: 640px;
+}
+
+.bnx-collection-header__fit-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--antique-brass);
+}
+
+.bnx-collection-header__fit-link:hover {
+  color: var(--antique-brass-hover);
+}
+
+.bnx-collection-body {
+  padding: 40px var(--gutter-mobile) 96px;
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+@media (min-width: 640px) {
+  .bnx-collection-body {
+    padding: 40px var(--gutter) 96px;
+  }
+}
+
+.bnx-collection-filters {
+  flex: 1 1 220px;
+  max-width: 260px;
+}
+
+.bnx-collection-filters__group {
+  margin-bottom: 28px;
+}
+
+.bnx-collection-filters__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--antique-brass);
+  margin-bottom: 12px;
+}
+
+.bnx-collection-filters__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bnx-collection-filters__pills button {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  border: 1px solid rgba(34, 25, 18, 0.25);
+  background: none;
+  color: var(--leather-espresso);
+  transition: border-color var(--duration-hover) ease, background var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease, color var(--duration-hover) ease;
+}
+
+.bnx-collection-filters__pills button:hover {
+  border-color: var(--antique-brass);
+}
+
+.bnx-collection-filters__pills button.is-active {
+  background: var(--gradient-espresso);
+  color: var(--rawhide);
+  border-color: var(--leather-espresso);
+  box-shadow: var(--shadow-sm);
+}
+
+.bnx-collection-filters__stock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bnx-collection-filters__stock button {
+  text-align: left;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  font-size: 13.5px;
+  color: var(--leather-espresso);
+}
+
+.bnx-collection-filters__stock button.is-active {
+  color: var(--antique-brass);
+  font-weight: 600;
+}
+
+.bnx-collection-filters__clear {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--saddle-tan);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.bnx-collection-main {
+  flex: 3 1 480px;
+  min-width: 0;
+}
+
+.bnx-collection-main__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.bnx-collection-main__count {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--saddle-tan);
+}
+
+.bnx-collection-main__toolbar select {
+  background: var(--rawhide-card);
+  color: var(--leather-espresso);
+  border: 1px solid rgba(34, 25, 18, 0.25);
+  padding: 9px 12px;
+  border-radius: 2px;
+  font-size: 13.5px;
+}
+
+.bnx-collection-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -8px 0 20px;
+}
+
+.bnx-collection-active-filters__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-soft);
+  background: var(--rawhide-card);
+  font-size: 12px;
+  color: var(--leather-espresso);
+}
+
+.bnx-collection-active-filters__pill:hover {
+  border-color: var(--oxblood);
+  color: var(--oxblood);
+}
+
+.bnx-collection-active-filters__pill span {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.bnx-collection-main__empty {
+  padding: 64px 20px;
+  text-align: center;
+  border: 1px dashed rgba(34, 25, 18, 0.25);
+  border-radius: 4px;
+}
+
+.bnx-collection-main__empty p {
+  opacity: 0.7;
+  margin: 0 0 20px;
+}
+
+.bnx-collection-main__empty-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bnx-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+/* Custom-build band + cross-links, shown below a single-discipline grid */
+.bnx-collection-custom-band {
+  background: var(--gradient-espresso);
+  color: var(--rawhide);
+  padding: 56px var(--gutter-mobile);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .bnx-collection-custom-band {
+    padding: 64px var(--gutter);
+  }
+}
+
+.bnx-collection-custom-band h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(24px, 3.4vw, 32px);
+  margin: 0 0 14px;
+}
+
+.bnx-collection-custom-band p {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.bnx-collection-crosslinks {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.bnx-collection-crosslinks__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 3vw, 28px);
+  margin: 0 0 28px;
+  color: var(--leather-espresso);
+}
+
+.bnx-collection-crosslinks__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+/* ── Mobile: filters become a slide-up sheet ── */
+.bnx-collection-filters__sheet-head,
+.bnx-collection-filters__apply,
+.bnx-collection-main__filter-btn {
+  display: none;
+}
+
+@media (max-width: 859px) {
+  .bnx-collection-body {
+    gap: 0;
+  }
+
+  .bnx-collection-main {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .bnx-collection-filters {
+    display: none;
+  }
+
+  .bnx-collection-filters.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    max-width: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--rawhide);
+    padding: 0 20px 96px;
+  }
+
+  .bnx-collection-filters__sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 -20px 20px;
+    padding: 14px 20px;
+    background: var(--rawhide);
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-display);
+    font-size: 22px;
+  }
+
+  .bnx-collection-filters__sheet-head button {
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    background: none;
+    border: 0;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--leather-espresso);
+  }
+
+  .bnx-collection-filters__apply {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--rawhide);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .bnx-collection-filters__apply button {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-brass);
+    color: #1b120b;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tracking-mono-label);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .bnx-collection-main__toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .bnx-collection-main__count {
+    grid-column: 1 / -1;
+  }
+
+  .bnx-collection-main__filter-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    justify-content: center;
+    background: var(--leather-espresso);
+    color: var(--rawhide);
+    border: 0;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .bnx-collection-main__toolbar select {
+    min-height: 40px;
+    width: 100%;
+    min-width: 0;
+    font-size: 15px;
+  }
+}

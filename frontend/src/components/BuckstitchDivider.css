@@ -1,0 +1,11 @@
+.bnx-buckstitch-divider {
+  height: 3px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--antique-brass) 0,
+    var(--antique-brass) 12px,
+    transparent 12px,
+    transparent 24px
+  );
+}

@@ -1,0 +1,46 @@
+body.bnx-cursor-active,
+body.bnx-cursor-active a,
+body.bnx-cursor-active button {
+  cursor: none;
+}
+
+.bnx-cursor-dot,
+.bnx-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  border-radius: 50%;
+  transition: opacity 0.2s ease;
+}
+
+.bnx-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--antique-brass);
+}
+
+.bnx-cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--antique-brass);
+  transition: width 0.25s var(--ease-standard), height 0.25s var(--ease-standard),
+    margin 0.25s var(--ease-standard), border-width 0.25s ease, background 0.25s ease, opacity 0.2s ease;
+}
+
+.bnx-cursor-ring.is-active {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: rgba(176, 134, 55, 0.12);
+}
+
+.bnx-cursor-ring.is-pressed {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-width: 2.5px;
+}

@@ -1,0 +1,30 @@
+.bnx-image-marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.bnx-image-marquee__track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation-name: bnx-marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.bnx-image-marquee__track:hover {
+  animation-play-state: paused;
+}
+
+.bnx-image-marquee__tile {
+  flex: none;
+  width: clamp(180px, 20vw, 260px);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-structural);
+  overflow: hidden;
+}
+
+.bnx-image-marquee__tile--tall {
+  width: clamp(170px, 17vw, 240px);
+  aspect-ratio: 3 / 4;
+}

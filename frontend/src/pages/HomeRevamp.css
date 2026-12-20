@@ -1,0 +1,584 @@
+/* Homepage revamp — storytelling flow inspired by La Dolfina (cinematic intro,
+   data-sheet presentation), Buffalo Jackson (trust band, dark category strip,
+   stitched promo cards) and Global Leathers (numbered steps, editorial lists,
+   dashed "stitch" outlines). Layered on top of the section system in Home.css. */
+
+/* ── Stitch ornament ───────────────────────────────────────────────────── */
+.bnx-stitchmark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.bnx-stitchmark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bnx-stitchmark__label {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Hero additions ────────────────────────────────────────────────────── */
+.bnx-hero__ctas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+  margin-top: 32px;
+}
+
+.bnx-hero__ctas .bnx-hero__cta {
+  margin-top: 0;
+}
+
+.bnx-hero__ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1px solid rgba(234, 224, 207, 0.65);
+  border-radius: var(--radius-pill);
+  color: var(--rawhide);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background var(--duration-hover) ease, border-color var(--duration-hover) ease;
+}
+
+.bnx-hero__ghost:hover,
+.bnx-hero__ghost:focus-visible {
+  background: rgba(234, 224, 207, 0.14);
+  border-color: var(--antique-brass-bright);
+}
+
+.bnx-hero__proof {
+  margin-top: 26px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(234, 224, 207, 0.62);
+}
+
+/* ── Trust band ────────────────────────────────────────────────────────── */
+.bnx-trustband {
+  background: var(--rawhide-card);
+  border-bottom: 1px solid var(--hairline);
+  padding: 26px var(--gutter-mobile);
+}
+
+@media (min-width: 640px) {
+  .bnx-trustband {
+    padding: 30px var(--gutter);
+  }
+}
+
+.bnx-trustband__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: var(--page-max-width);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 16px;
+}
+
+@media (min-width: 960px) {
+  .bnx-trustband__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+}
+
+.bnx-trustband__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bnx-trustband__mark {
+  width: 40px;
+  height: 40px;
+  color: var(--antique-brass-text);
+}
+
+.bnx-trustband__list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--leather-espresso);
+}
+
+.bnx-trustband__list span:not(.bnx-stitchmark) {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--leather-espresso);
+  opacity: 0.68;
+}
+
+@media (max-width: 639px) {
+  .bnx-trustband__mark {
+    display: none;
+  }
+}
+
+/* ── Shop by ride (dark strip) ─────────────────────────────────────────── */
+.bnx-rides__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 14px;
+  margin-top: 36px;
+}
+
+@media (min-width: 700px) {
+  .bnx-rides__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .bnx-rides__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.bnx-ride {
+  display: block;
+  color: var(--rawhide);
+}
+
+.bnx-ride__photo {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-structural);
+  overflow: hidden;
+  outline: 1px solid rgba(234, 194, 106, 0.18);
+  background: #120c08;
+}
+
+.bnx-ride__photo .bnx-image-slot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease, filter 0.4s ease;
+}
+
+.bnx-ride:hover .bnx-ride__photo .bnx-image-slot,
+.bnx-ride:focus-visible .bnx-ride__photo .bnx-image-slot {
+  transform: scale(1.05);
+}
+
+.bnx-ride:hover .bnx-ride__photo,
+.bnx-ride:focus-visible .bnx-ride__photo {
+  outline-color: var(--antique-brass-bright);
+}
+
+.bnx-ride__name {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bnx-ride__desc {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(234, 224, 207, 0.62);
+}
+
+@media (max-width: 699px) {
+  .bnx-ride__desc {
+    display: none;
+  }
+}
+
+/* ── Top pick as a data sheet ──────────────────────────────────────────── */
+.bnx-featured .bnx-featured__photo {
+  box-shadow: var(--shadow-lg);
+}
+
+.bnx-featured .bnx-featured__eyebrow {
+  color: var(--antique-brass-text);
+  background: rgba(198, 149, 46, 0.14);
+}
+
+.bnx-featured .bnx-featured__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 3.4vw, 40px);
+  color: var(--leather-espresso);
+  margin: 6px 0 0;
+}
+
+.bnx-featured .bnx-featured__sku {
+  margin-top: 8px;
+  color: var(--antique-brass-text);
+}
+
+.bnx-featured__specs {
+  margin: 26px 0 28px;
+  padding: 0;
+}
+
+.bnx-featured__specs > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(133, 89, 26, 0.5);
+}
+
+.bnx-featured__specs > div:first-child {
+  border-top: 1px dashed rgba(133, 89, 26, 0.5);
+}
+
+.bnx-featured__specs dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--leather-espresso);
+  opacity: 0.62;
+}
+
+.bnx-featured__specs dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.bnx-featured__price-row dd {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* ── Build it (custom builder promo) ───────────────────────────────────── */
+.bnx-buildit__head {
+  display: grid;
+  gap: 18px 56px;
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .bnx-buildit__head {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bnx-buildit__head .bnx-sec__lede {
+  margin: 0;
+  max-width: 52ch;
+}
+
+.bnx-buildit__steps {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 860px) {
+  .bnx-buildit__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+.bnx-stitchcard {
+  position: relative;
+  padding: 30px 26px 28px;
+  border-radius: 14px;
+  background: rgba(234, 224, 207, 0.045);
+  outline: 1px dashed rgba(234, 194, 106, 0.5);
+  outline-offset: -8px;
+  transition: background var(--duration-hover) ease, transform var(--duration-hover) ease;
+}
+
+.bnx-stitchcard:hover {
+  background: rgba(234, 224, 207, 0.08);
+  transform: translateY(-3px);
+}
+
+.bnx-buildit__num {
+  width: 58px;
+  height: 58px;
+  color: var(--antique-brass-bright);
+}
+
+.bnx-buildit__num .bnx-stitchmark__label {
+  font-size: 18px;
+}
+
+.bnx-stitchcard h3 {
+  margin: 20px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rawhide);
+}
+
+.bnx-stitchcard p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(234, 224, 207, 0.75);
+}
+
+.bnx-buildit__styles {
+  display: flex;
+  gap: 14px;
+  margin-top: 40px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 900px) {
+  .bnx-buildit__styles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
+.bnx-buildit__style {
+  flex: 0 0 132px;
+  scroll-snap-align: start;
+  display: block;
+  color: var(--rawhide);
+}
+
+@media (min-width: 900px) {
+  .bnx-buildit__style {
+    flex: none;
+  }
+}
+
+.bnx-buildit__style-photo {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-structural);
+  outline: 1px solid rgba(234, 194, 106, 0.18);
+}
+
+.bnx-buildit__style-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.bnx-buildit__style:hover .bnx-buildit__style-photo img,
+.bnx-buildit__style:focus-visible .bnx-buildit__style-photo img {
+  transform: scale(1.05);
+}
+
+.bnx-buildit__style:hover .bnx-buildit__style-photo {
+  outline-color: var(--antique-brass-bright);
+}
+
+.bnx-buildit__style-name {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(234, 224, 207, 0.78);
+}
+
+.bnx-buildit__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 40px;
+}
+
+/* ── Why BnX: editorial list ───────────────────────────────────────────── */
+.bnx-why__grid {
+  display: grid;
+  gap: 36px 72px;
+}
+
+@media (min-width: 960px) {
+  .bnx-why__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+
+  .bnx-why__lead {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+.bnx-why__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bnx-why__list li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px 16px;
+  padding: 26px 0;
+  border-top: 1px dashed rgba(133, 89, 26, 0.55);
+}
+
+.bnx-why__list li:last-child {
+  border-bottom: 1px dashed rgba(133, 89, 26, 0.55);
+}
+
+.bnx-why__n {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--antique-brass-text);
+}
+
+.bnx-why__list h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bnx-why__list p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  opacity: 0.76;
+  max-width: 52ch;
+}
+
+/* ── Homepage FAQ ──────────────────────────────────────────────────────── */
+.bnx-homefaq__grid {
+  display: grid;
+  gap: 28px 72px;
+}
+
+@media (min-width: 960px) {
+  .bnx-homefaq__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    align-items: start;
+  }
+}
+
+.bnx-homefaq__list details {
+  border-top: 1px dashed rgba(133, 89, 26, 0.55);
+}
+
+.bnx-homefaq__list details:last-child {
+  border-bottom: 1px dashed rgba(133, 89, 26, 0.55);
+}
+
+.bnx-homefaq__list summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 16px 40px 16px 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+.bnx-homefaq__list summary::-webkit-details-marker {
+  display: none;
+}
+
+.bnx-homefaq__list summary::after {
+  content: '+';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--antique-brass-text);
+}
+
+.bnx-homefaq__list details[open] summary::after {
+  content: '–';
+}
+
+.bnx-homefaq__list p {
+  margin: 0 0 22px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bnx-stitchcard,
+  .bnx-ride__photo .bnx-image-slot,
+  .bnx-buildit__style-photo img {
+    transition: none;
+  }
+}
+
+.bnx-why__lead .bnx-button,
+.bnx-homefaq__grid > div:first-child .bnx-button {
+  margin-top: 18px;
+}
+
+/* Phones: the ride tiles become a swipeable strip instead of three stacked rows */
+@media (max-width: 699px) {
+  .bnx-rides__grid {
+    display: flex;
+    gap: 14px;
+    margin: 28px calc(-1 * var(--gutter-mobile)) 0;
+    padding: 0 var(--gutter-mobile) 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--gutter-mobile);
+    scrollbar-width: none;
+  }
+
+  .bnx-rides__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bnx-ride {
+    flex: 0 0 150px;
+    scroll-snap-align: start;
+  }
+}

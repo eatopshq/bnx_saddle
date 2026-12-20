@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /cart
+Disallow: /search
+
+Sitemap: https://bnxsaddlery.com/sitemap.xml

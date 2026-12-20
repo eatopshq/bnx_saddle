@@ -1,0 +1,212 @@
+<title>Product Page 1</title>
+<style>
+  :root{
+    --espresso:#1C140D;
+    --espresso-soft:#2B2019;
+    --parchment:#F3ECDD;
+    --parchment-deep:#E9DFC9;
+    --brass:#B98A3E;
+    --brass-bright:#D9AE5F;
+    --oxblood:#6E2A28;
+    --ink:#2B2019;
+    --hairline:rgba(43,32,25,0.16);
+    --hairline-on-dark:rgba(243,236,221,0.18);
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--parchment);color:var(--ink);
+    font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size:17px;line-height:1.6;padding:0 24px;
+  }
+  @media (min-width:900px){ body{padding:0 56px;} }
+  h1,h2,h3{font-family:'Fraunces', Georgia, serif;font-weight:600;color:var(--espresso);margin:0;text-wrap:balance;}
+  a{color:inherit;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  .rule{height:1px;background:var(--hairline);}
+  .eyebrow{font-family:'Space Mono', monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--brass);}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding-block:22px;gap:16px;flex-wrap:wrap;}
+  .nav__mark{font-family:'Fraunces', serif;font-weight:600;font-size:20px;display:flex;align-items:baseline;gap:8px;}
+  .nav__mark span{font-family:'Space Mono', monospace;font-size:9px;letter-spacing:0.24em;color:var(--brass);}
+  .nav__links{display:flex;gap:32px;font-size:14px;}
+  @media (max-width:760px){ .nav__links{display:none;} }
+  .btn{font-family:'Space Mono', monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:16px 28px;border-radius:1px;border:1px solid var(--espresso);background:var(--espresso);color:var(--parchment);display:inline-block;text-align:center;}
+  .btn--ghost{background:none;color:var(--espresso);}
+  .btn--block{width:100%;}
+
+  .crumb{font-family:'Space Mono', monospace;font-size:11px;letter-spacing:0.04em;opacity:0.55;padding-block:6px 20px;}
+
+  /* PDP main */
+  .pdp{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;padding-bottom:64px;}
+  @media (max-width:900px){ .pdp{grid-template-columns:1fr;gap:32px;} }
+
+  .gallery__main{aspect-ratio:4/5;overflow:hidden;background:var(--parchment-deep);}
+  .gallery__main img{width:100%;height:100%;object-fit:cover;filter:saturate(0.72) sepia(0.1) contrast(1.05);}
+  .gallery__thumbs{display:flex;gap:12px;margin-top:14px;}
+  .gallery__thumb{flex:1;aspect-ratio:1;overflow:hidden;border:2px solid transparent;cursor:pointer;padding:0;background:none;}
+  .gallery__thumb.is-active{border-color:var(--brass);}
+  .gallery__thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(0.72) sepia(0.1);}
+
+  .buy__sku{font-family:'Space Mono', monospace;font-size:12px;letter-spacing:0.14em;color:var(--brass);text-transform:uppercase;}
+  .buy__name{font-size:clamp(28px,3.4vw,38px);margin-top:10px;line-height:1.08;}
+  .buy__price{font-family:'Fraunces',serif;font-size:26px;margin-top:14px;color:var(--espresso);}
+  .buy__tag{display:inline-block;margin-top:14px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--brass);color:var(--brass);}
+  .buy__rule{height:2px;background-image:repeating-linear-gradient(to right, var(--brass) 0, var(--brass) 8px, transparent 8px, transparent 16px);margin:26px 0;}
+
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--espresso-soft);opacity:0.65;margin-bottom:8px;}
+  .swatches{display:flex;flex-wrap:wrap;gap:8px;}
+  .swatch{font-family:'Space Mono',monospace;font-size:12.5px;padding:9px 14px;border:1px solid var(--hairline);background:none;color:var(--ink);cursor:pointer;}
+  .swatch.is-selected{border-color:var(--espresso);background:var(--espresso);color:var(--parchment);}
+
+  .buy__actions{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+  .buy__note{font-size:13.5px;opacity:0.65;margin-top:16px;}
+
+  /* Plate */
+  .plate{background:var(--espresso);color:var(--parchment);padding:44px 40px;margin-top:44px;}
+  .plate__head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px;}
+  .plate__head b{font-family:'Fraunces',serif;font-size:20px;}
+  .plate__head span{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--brass-bright);letter-spacing:0.08em;}
+  .plate__row{display:flex;justify-content:space-between;gap:24px;padding:11px 0;border-top:1px solid var(--hairline-on-dark);font-size:14px;}
+  .plate__row:last-child{border-bottom:1px solid var(--hairline-on-dark);}
+  .plate__row span:first-child{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.55;}
+  .plate__row span:last-child{text-align:right;max-width:60%;}
+
+  /* Guarantee strip */
+  .guarantee{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline);margin-top:24px;}
+  @media (max-width:700px){ .guarantee{grid-template-columns:1fr;} }
+  .guarantee__item{background:var(--parchment);padding:20px 18px;}
+  .guarantee__item b{display:block;font-family:'Fraunces',serif;font-size:15.5px;margin-bottom:6px;}
+  .guarantee__item p{font-size:13px;opacity:0.75;margin:0;}
+
+  /* Further details */
+  .section{padding-block:56px;}
+  .section__head{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:end;margin-bottom:36px;}
+  .section__num{font-family:'Space Mono', monospace;font-size:13px;color:var(--brass);border:1px solid var(--hairline);padding:6px 10px;height:fit-content;}
+  .section__title{font-size:clamp(24px,3vw,32px);}
+  .details p{max-width:640px;font-size:16px;opacity:0.85;margin-top:12px;}
+
+  .disc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline);}
+  @media (max-width:820px){ .disc-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:520px){ .disc-grid{grid-template-columns:repeat(2,1fr);} }
+  .disc-card{background:var(--parchment);padding:16px;text-align:center;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.04em;text-transform:uppercase;}
+
+  .footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-block:30px;font-family:'Space Mono', monospace;font-size:11px;letter-spacing:0.04em;opacity:0.6;}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="wrap">
+  <nav class="nav">
+    <div class="nav__mark">Balius &amp; Xanthus <span>SADDLERY, KANPUR</span></div>
+    <div class="nav__links">
+      <a href="homepage-1.html#disciplines">Saddles</a>
+      <a href="homepage-1.html#craft">The Workshop</a>
+      <a href="homepage-1.html#price">Pricing</a>
+      <a href="homepage-1.html#reviews">Ridden By</a>
+    </div>
+    <a href="homepage-1.html" class="btn btn--ghost" style="padding:10px 18px;">← Homepage</a>
+  </nav>
+  <div class="crumb"><a href="homepage-1.html">Home</a> / Saddles / Barrel / BXBR 4076</div>
+
+  <section class="pdp">
+    <div>
+      <div class="gallery__main"><img src="images/blackTealMain.jpg" alt="Black roughout barrel saddle with teal buckstitch, front three-quarter view" id="mainImg"></div>
+      <div class="gallery__thumbs">
+        <button class="gallery__thumb is-active" onclick="document.getElementById('mainImg').src='images/blackTealMain.jpg';this.parentElement.querySelectorAll('.gallery__thumb').forEach(t=>t.classList.remove('is-active'));this.classList.add('is-active');">
+          <img src="images/blackTealMain.jpg" alt="Front view">
+        </button>
+        <button class="gallery__thumb" onclick="document.getElementById('mainImg').src='images/blackTealAngle.jpg';this.parentElement.querySelectorAll('.gallery__thumb').forEach(t=>t.classList.remove('is-active'));this.classList.add('is-active');">
+          <img src="images/blackTealAngle.jpg" alt="Angle view">
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="buy__sku">BXBR 4076</div>
+      <h1 class="buy__name">Black Roughout Barrel Saddle — Teal Buckstitch</h1>
+      <div class="buy__price">$650.00</div>
+      <div class="buy__tag">Made to Order · 28–31 Days</div>
+      <div class="buy__rule"></div>
+
+      <div class="field">
+        <label>Seat Size</label>
+        <div class="swatches">
+          <button class="swatch">12"</button><button class="swatch">13"</button><button class="swatch">14"</button>
+          <button class="swatch is-selected">15"</button><button class="swatch">15.5"</button><button class="swatch">16"</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Gullet Size</label>
+        <div class="swatches">
+          <button class="swatch is-selected">Regular</button><button class="swatch">Wide</button><button class="swatch">Extra Wide</button>
+        </div>
+      </div>
+
+      <div class="buy__actions">
+        <a href="#" class="btn btn--block">Start Your Build →</a>
+        <a href="#" class="btn btn--ghost btn--block">Ask a Question on WhatsApp</a>
+      </div>
+      <p class="buy__note">Every saddle is cut, tooled, and stitched to order in Kanpur. You'll see a photo at every stage before it ships.</p>
+
+      <div class="guarantee">
+        <div class="guarantee__item"><b>5-Year Warranty</b><p>On the tree, normal use.</p></div>
+        <div class="guarantee__item"><b>You Approve It</b><p>Photos before it ships.</p></div>
+        <div class="guarantee__item"><b>Ships Worldwide</b><p>US, Canada, Australia.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="plate">
+    <div class="plate__head"><b>Builder's Plate</b><span>PLATE NO. 4076</span></div>
+    <div class="plate__row"><span>Type</span><span>BnX Barrel Racer</span></div>
+    <div class="plate__row"><span>Front</span><span>Black Roughout with Teal Buckstitch</span></div>
+    <div class="plate__row"><span>Seat &amp; Color</span><span>Hard Seat, Black Roughout with Teal Buckstitch</span></div>
+    <div class="plate__row"><span>Horn</span><span>Leather Wrapped Horn</span></div>
+    <div class="plate__row"><span>Fender</span><span>Traditional</span></div>
+    <div class="plate__row"><span>Stirrup</span><span>Aluminium</span></div>
+    <div class="plate__row"><span>Skirt</span><span>Round Skirt, Black Roughout with Teal Buckstitch</span></div>
+    <div class="plate__row"><span>Under Skirt</span><span>Real Sheep Fur Lined</span></div>
+    <div class="plate__row"><span>Cantle</span><span>Black Roughout with Teal Buckstitch</span></div>
+    <div class="plate__row"><span>Concho</span><span>Silver Antique Sunflower Concho</span></div>
+    <div class="plate__row"><span>Tooling Pattern</span><span>Floral</span></div>
+    <div class="plate__row"><span>Tree</span><span>Wooden, Rawhide &amp; Fibreglass — 5-Yr Warranty</span></div>
+  </div>
+
+  <section class="section details">
+    <div class="section__head">
+      <div class="section__num">01</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Further Details</div>
+        <h2 class="section__title">What you're paying for.</h2>
+      </div>
+    </div>
+    <p>We build our own trees in-house — wooden, wrapped in rawhide, reinforced with fibreglass — which is the part almost nobody does at this price. Custom lettering, upgraded stirrups, and personalisation are available on request. In-stock items ship within 48 hours; custom builds like this one take 28–31 days.</p>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="section__num">02</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Looking For Something Else</div>
+        <h2 class="section__title">Five other trees.</h2>
+      </div>
+    </div>
+    <div class="disc-grid">
+      <div class="disc-card">Lightweight</div>
+      <div class="disc-card">Ranch</div>
+      <div class="disc-card">Roper</div>
+      <div class="disc-card">Trail</div>
+      <div class="disc-card">Spectrum</div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <footer class="footer">
+    <div>Balius &amp; Xanthus Saddlery — 7/158 A, Swaroop Nagar, Kanpur</div>
+    <div>Product Page 1</div>
+  </footer>
+</div>

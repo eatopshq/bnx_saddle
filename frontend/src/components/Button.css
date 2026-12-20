@@ -1,0 +1,90 @@
+.bnx-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--duration-hover) ease, background-position 0.5s ease,
+    gap var(--duration-hover) ease, color var(--duration-hover) ease,
+    transform var(--duration-hover) ease, box-shadow var(--duration-hover) ease;
+}
+
+.bnx-button--brass {
+  background-image: linear-gradient(100deg, var(--antique-brass) 0%, var(--antique-brass-bright) 50%, var(--antique-brass) 100%);
+  background-size: 240% 100%;
+  background-position: 0% 0%;
+  color: var(--rawhide);
+}
+
+.bnx-button--brass:hover {
+  background-position: 100% 0%;
+  color: var(--rawhide);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-brass);
+}
+
+.bnx-button--dark {
+  background-image: linear-gradient(100deg, var(--leather-espresso) 0%, #3A2C1E 50%, var(--leather-espresso) 100%);
+  background-size: 240% 100%;
+  background-position: 0% 0%;
+  color: var(--rawhide);
+  font-weight: 600;
+}
+
+.bnx-button--dark:hover {
+  background-position: 100% 0%;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-brass);
+}
+
+.bnx-button--rawhide {
+  background: var(--rawhide);
+  color: var(--leather-espresso);
+  font-weight: 600;
+}
+
+.bnx-button--rawhide:hover {
+  background: var(--leather-espresso);
+  color: var(--rawhide);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.bnx-button:not(.bnx-button--link):active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.bnx-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.bnx-button--link {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: var(--antique-brass);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.bnx-button--link:hover {
+  color: var(--antique-brass-hover);
+}
+
+/* Links styled as buttons: keep the text readable on hover (global a:hover recolours links) */
+a.bnx-button--dark:hover,
+a.bnx-button--brass:hover {
+  color: var(--rawhide);
+}
+
+a.bnx-button--rawhide:hover {
+  color: var(--rawhide);
+}

@@ -1,0 +1,252 @@
+/* Mobile / touch refinements. Imported last so it wins over component CSS. */
+
+/* Never let anything force a sideways scroll */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Remove the 300ms tap delay and the grey tap flash */
+a,
+button,
+input,
+select,
+textarea,
+label,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(198, 149, 46, 0.18);
+}
+
+@media (max-width: 767px) {
+  /* 16px stops iOS Safari zooming the page when a field is focused */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Keep the smallest labels legible */
+  .bnx-product-card__meta,
+  .bnx-discipline-card__eyebrow,
+  .bnx-image-slot__badge {
+    font-size: 11px;
+  }
+
+  .bnx-header__sub {
+    font-size: 10px;
+  }
+
+  /* ── Header ── */
+  .bnx-header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .bnx-header__wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .bnx-header__burger {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* ── Breadcrumbs: big enough to hit, without making the bar taller ── */
+  .bnx-breadcrumb a {
+    display: inline-block;
+    padding: 12px 2px;
+    margin: -12px 0;
+  }
+
+  /* ── Footer ── */
+  .bnx-footer__links a,
+  .bnx-footer__address a,
+  .bnx-footer__social a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+
+  .bnx-footer__links {
+    gap: 0;
+  }
+
+  .bnx-footer__whatsapp {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* ── Text-style buttons / links ── */
+  .bnx-button--link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .bnx-pdp-buybox__ask,
+  .bnx-collection-header__fit-link,
+  .bnx-collection-filters__clear {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* ── Filter / tab pills ── */
+  .bnx-collection-filters__pills button,
+  .bnx-collection-active-filters__pill,
+  .bnx-blog-filters button,
+  .bnx-blog__filters button {
+    min-height: 40px;
+  }
+
+  .bnx-collection-filters__stock button {
+    min-height: 44px;
+  }
+
+  /* ── Builder ── */
+  .bnx-chip {
+    min-height: 44px;
+  }
+
+  .bnx-stepper button {
+    min-height: 44px;
+  }
+
+  /* ── Cart quantity buttons ── */
+  .bnx-cart__line-qty button,
+  .bnx-pdp-buybox__qty button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+/* Anything tappable on a touch screen gets a comfortable minimum */
+@media (pointer: coarse) {
+  button,
+  [role='button'],
+  [role='tab'] {
+    min-height: 40px;
+  }
+
+  .bnx-hero__dots button {
+    min-height: 0;
+  }
+}
+
+/* Admin: tables scroll sideways instead of squashing or spilling */
+@media (max-width: 800px) {
+  .bnx-admin__header {
+    padding: 12px 16px;
+  }
+
+  .bnx-admin__nav {
+    flex: 1 1 100%;
+    order: 3;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .bnx-admin__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .bnx-admin__body {
+    padding: 20px 16px 48px;
+  }
+
+  .bnx-admin-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Product grids: two across on phones, like every storefront people already use */
+@media (max-width: 599px) {
+  .bnx-collection-grid,
+  .bnx-pdp-related__grid,
+  .bnx-tack-band__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .bnx-product-card__tag,
+  .bnx-product-card__ribbon {
+    top: 6px;
+    padding: 3px 6px;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .bnx-product-card__tag {
+    left: 6px;
+  }
+
+  .bnx-product-card__ribbon {
+    right: 6px;
+  }
+
+  .bnx-product-card__name {
+    font-size: 14px;
+  }
+
+  .bnx-product-card__quick-spec {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 959px) {
+  /* Sticky builder bar sits just under the sticky site header */
+  .bnx-builder__aside {
+    top: 61px;
+  }
+}
+
+@media (max-width: 859px) {
+  /* Legacy customizer: a compact product card so the questions are near the top */
+  .bnx-customizer__product .bnx-image-slot,
+  .bnx-customizer__product .bnx-image-slot-wrap {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+}
+
+@media (max-width: 959px) {
+  .bnx-builder__card-head .bnx-linkbtn {
+    display: none;
+  }
+
+  .bnx-builder__preview {
+    max-width: 120px;
+  }
+}
+
+@media (max-width: 767px) {
+  .bnx-policies__nav a {
+    display: block;
+    padding: 11px 0;
+  }
+
+  .bnx-contact__info a {
+    display: inline-block;
+    padding: 12px 6px 12px 0;
+  }
+}

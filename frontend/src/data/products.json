@@ -1,0 +1,2450 @@
+[
+  {
+    "sku": "BXBR 4076",
+    "name": "Black Roughout Barrel Saddle — Teal Buckstitch",
+    "type": "saddle",
+    "discipline": "barrel",
+    "family": "BXBR",
+    "price": 650,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black Roughout with Teal Buckstitch",
+    "photoLabel": "Product photo — BXBR 4076, Black Roughout with Teal Buckstitch",
+    "photoSrc": "/images/blackTealMain.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4076",
+      "Angle 1 — BXBR 4076",
+      "Angle 2 — BXBR 4076"
+    ],
+    "galleryImages": [
+      "/images/blackTealMain.jpg",
+      "/images/blackTealAngle.jpg",
+      "/images/blackWhiteStitch.jpg"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Black Roughout with Teal Buckstitch",
+      "Seat & Color": "Hard Seat, Black Roughout with Teal Buckstitch",
+      "Seat Jockey": "Black Roughout with Teal Buckstitch",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Black Roughout with Teal Buckstitch",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Black Roughout with Teal Buckstitch",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "Floral",
+      "Color": "Black Roughout with Teal Buckstitch",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    },
+    "popular": true
+  },
+  {
+    "sku": "BXBR 4075",
+    "name": "Black Roughout Barrel Saddle — White Buckstitch, Floral-Tooled Skirt",
+    "type": "saddle",
+    "discipline": "barrel",
+    "family": "BXBR",
+    "price": 675,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black Roughout with White Buckstitch · Floral Tooled Skirt",
+    "photoLabel": "Product photo — BXBR 4075, Black Roughout with White Buckstitch",
+    "photoSrc": "/images/3apr-01.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4075",
+      "Angle 1 — BXBR 4075",
+      "Angle 2 — BXBR 4075",
+      "Angle 3 — BXBR 4075",
+      "Angle 4 — BXBR 4075",
+      "Angle 5 — BXBR 4075"
+    ],
+    "galleryImages": [
+      "/images/3apr-01.jpg",
+      "/images/3apr-05.jpg",
+      "/images/3apr-10.jpg",
+      "/images/3apr-15.jpg",
+      "/images/3apr-20.jpg",
+      "/images/3apr-25.jpg"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Black Roughout with White Buckstitch",
+      "Seat & Color": "Hard Seat, Black Roughout with White Buckstitch",
+      "Seat Jockey": "Black Roughout with White Buckstitch",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Black Roughout with White Buckstitch",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Black Roughout with White Buckstitch",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "Floral Tooled Skirt",
+      "Tooling Pattern": "Floral",
+      "Color": "Black Roughout with White Buckstitch",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4074",
+    "name": "Black Suede Barrel Saddle — Tan Hand-Tooled Accents",
+    "type": "saddle",
+    "discipline": "barrel",
+    "family": "BXBR",
+    "price": 750,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black Suede with Tan Hand-Tooled Accents · Full Hand-Tooled Horn & Fender",
+    "photoLabel": "Product photo — BXBR 4074, Black Suede with Tan Hand-Tooled Accents",
+    "photoSrc": "/images/8apr-01.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4074",
+      "Angle 1 — BXBR 4074",
+      "Angle 2 — BXBR 4074",
+      "Angle 3 — BXBR 4074",
+      "Angle 4 — BXBR 4074",
+      "Angle 5 — BXBR 4074"
+    ],
+    "galleryImages": [
+      "/images/8apr-01.jpg",
+      "/images/8apr-05.jpg",
+      "/images/8apr-10.jpg",
+      "/images/8apr-15.jpg",
+      "/images/8apr-20.jpg",
+      "/images/8apr-25.jpg"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Black Suede with Tan Hand-Tooled Accents",
+      "Seat & Color": "Hard Seat, Black Suede with Tan Hand-Tooled Accents",
+      "Seat Jockey": "Black Suede with Tan Hand-Tooled Accents",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Black Suede with Tan Hand-Tooled Accents",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Black Suede with Tan Hand-Tooled Accents",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "Full Hand-Tooled Horn & Fender",
+      "Tooling Pattern": "Floral",
+      "Color": "Black Suede with Tan Hand-Tooled Accents",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4073",
+    "name": "Chocolate Roughout Barrel Saddle — Turquoise Buckstitch",
+    "type": "saddle",
+    "discipline": "barrel",
+    "family": "BXBR",
+    "price": 675,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chocolate Roughout with Turquoise Buckstitch",
+    "photoLabel": "Product photo — BXBR 4073, Chocolate Roughout with Turquoise Buckstitch",
+    "photoSrc": "/images/psc-01.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4073"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Chocolate Roughout with Turquoise Buckstitch",
+      "Seat & Color": "Hard Seat, Chocolate Roughout with Turquoise Buckstitch",
+      "Seat Jockey": "Chocolate Roughout with Turquoise Buckstitch",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Chocolate Roughout with Turquoise Buckstitch",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Chocolate Roughout with Turquoise Buckstitch",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "Floral",
+      "Color": "Chocolate Roughout with Turquoise Buckstitch",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4072",
+    "name": "Tan Roughout Barrel Saddle",
+    "type": "saddle",
+    "discipline": "barrel",
+    "family": "BXBR",
+    "price": 675,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Tan Roughout",
+    "photoLabel": "Product photo — BXBR 4072, Tan Roughout",
+    "photoSrc": "/images/psc-02.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4072"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Tan Roughout",
+      "Seat & Color": "Hard Seat, Tan Roughout",
+      "Seat Jockey": "Tan Roughout",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Tan Roughout",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Tan Roughout",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "Floral",
+      "Color": "Tan Roughout",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4064",
+    "name": "Black Roughout Barrel Saddle",
+    "type": "saddle",
+    "discipline": "barrel",
+    "family": "BXBR",
+    "price": 640,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Black Roughout",
+    "photoLabel": "Product photo — BXBR 4064, Black Roughout",
+    "photoSrc": "/images/psc-03.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4064"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Black Roughout",
+      "Seat & Color": "Hard Seat, Black Roughout",
+      "Seat Jockey": "Black Roughout",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Black Roughout",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Black Roughout",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "Floral",
+      "Color": "Black Roughout",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4060",
+    "name": "Brown Roughout Barrel Saddle",
+    "type": "saddle",
+    "discipline": "barrel",
+    "family": "BXBR",
+    "price": 625,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Brown Roughout",
+    "photoLabel": "Product photo — BXBR 4060, Brown Roughout",
+    "photoSrc": "/images/psc-04.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4060"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Brown Roughout",
+      "Seat & Color": "Hard Seat, Brown Roughout",
+      "Seat Jockey": "Brown Roughout",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Brown Roughout",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Brown Roughout",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "Floral",
+      "Color": "Brown Roughout",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4071",
+    "name": "Black Roughout Lightweight Saddle — Silver Hardware",
+    "type": "saddle",
+    "discipline": "lightweight",
+    "family": "BXBR",
+    "price": 680,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black Roughout, Silver Hardware",
+    "photoLabel": "Product photo — BXBR 4071, Black Roughout, Silver Hardware",
+    "photoSrc": "/images/psc-05.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4071"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Black Roughout, Silver Hardware",
+      "Seat & Color": "Hard Seat, Black Roughout, Silver Hardware",
+      "Seat Jockey": "Black Roughout, Silver Hardware",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Black Roughout, Silver Hardware",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Black Roughout, Silver Hardware",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "Floral",
+      "Color": "Black Roughout, Silver Hardware",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4070",
+    "name": "Chestnut Roughout Lightweight Saddle",
+    "type": "saddle",
+    "discipline": "lightweight",
+    "family": "BXBR",
+    "price": 675,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Chestnut Roughout",
+    "photoLabel": "Product photo — BXBR 4070, Chestnut Roughout",
+    "photoSrc": "/images/psc-06.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4070"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Barrel Racer",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Chestnut Roughout",
+      "Seat & Color": "Hard Seat, Chestnut Roughout",
+      "Seat Jockey": "Chestnut Roughout",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Round Skirt, Chestnut Roughout",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Chestnut Roughout",
+      "Concho": "Silver Antique Sunflower Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "Floral",
+      "Color": "Chestnut Roughout",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXRS 6002",
+    "name": "Brown Roughout Ranch Saddle",
+    "type": "saddle",
+    "discipline": "ranch",
+    "family": "BXRS",
+    "price": 725,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Roughout Brown Leather",
+    "photoLabel": "Product photo — BXRS 6002, Roughout Brown Leather",
+    "photoSrc": "/images/psc-07.jpg",
+    "galleryLabels": [
+      "Main product photo — BXRS 6002"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Ranch Roper",
+      "Horn": "Leather Big Horn",
+      "Front": "Roughout Brown Leather",
+      "Seat & Color": "Roughout Brown Leather",
+      "Seat Jockey": "Roughout Brown Leather",
+      "Fender": "Roughout Brown Leather",
+      "Stirrup": "Wooden Stirrup",
+      "Skirt": "Roughout Brown Leather",
+      "Under Skirt": "Fleece Lined",
+      "Cantle": "High back seat with Roughout Brown Leather",
+      "Concho": "Silver string conchos",
+      "Tooling": "Roughout Brown Leather",
+      "Tooling Pattern": "Roughout Brown Leather",
+      "Color": "Roughout Brown Leather",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    },
+    "popular": true
+  },
+  {
+    "sku": "BXRS 6001",
+    "name": "Black Roughout Ranch Saddle",
+    "type": "saddle",
+    "discipline": "ranch",
+    "family": "BXRS",
+    "price": 710,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Roughout Black Leather",
+    "photoLabel": "Product photo — BXRS 6001, Roughout Black Leather",
+    "photoSrc": "/images/psc-08.jpg",
+    "galleryLabels": [
+      "Main product photo — BXRS 6001"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Ranch Roper",
+      "Horn": "Leather Big Horn",
+      "Front": "Roughout Black Leather",
+      "Seat & Color": "Roughout Black Leather",
+      "Seat Jockey": "Roughout Black Leather",
+      "Fender": "Roughout Black Leather",
+      "Stirrup": "Wooden Stirrup",
+      "Skirt": "Roughout Black Leather",
+      "Under Skirt": "Fleece Lined",
+      "Cantle": "High back seat with Roughout Black Leather",
+      "Concho": "Silver string conchos",
+      "Tooling": "Roughout Black Leather",
+      "Tooling Pattern": "Roughout Black Leather",
+      "Color": "Roughout Black Leather",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXRS 6000",
+    "name": "Chestnut Roughout Ranch Saddle",
+    "type": "saddle",
+    "discipline": "ranch",
+    "family": "BXRS",
+    "price": 710,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Roughout Chestnut Leather",
+    "photoLabel": "Product photo — BXRS 6000, Roughout Chestnut Leather",
+    "photoSrc": "/images/psc-09.jpg",
+    "galleryLabels": [
+      "Main product photo — BXRS 6000"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Ranch Roper",
+      "Horn": "Leather Big Horn",
+      "Front": "Roughout Chestnut Leather",
+      "Seat & Color": "Roughout Chestnut Leather",
+      "Seat Jockey": "Roughout Chestnut Leather",
+      "Fender": "Roughout Chestnut Leather",
+      "Stirrup": "Wooden Stirrup",
+      "Skirt": "Roughout Chestnut Leather",
+      "Under Skirt": "Fleece Lined",
+      "Cantle": "High back seat with Roughout Chestnut Leather",
+      "Concho": "Silver string conchos",
+      "Tooling": "Roughout Chestnut Leather",
+      "Tooling Pattern": "Roughout Chestnut Leather",
+      "Color": "Roughout Chestnut Leather",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXRS5001",
+    "name": "Chocolate Roper Saddle — Floral Tooled",
+    "type": "saddle",
+    "discipline": "roper",
+    "family": "BXRS",
+    "price": 675,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chocolate",
+    "photoLabel": "Product photo — BXRS5001, Chocolate",
+    "photoSrc": "/images/psc-10.jpg",
+    "galleryLabels": [
+      "Main product photo — BXRS5001"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Roper Saddle",
+      "Horn": "Leather",
+      "Front": "Floral tooling",
+      "Seat & Color": "Padded Chocolate Suede seat",
+      "Seat Jockey": "Semi Heart border tooling",
+      "Fender": "Semi Heart border tooling",
+      "Stirrup": "Leather tooled stirrup",
+      "Skirt": "Floral tooled with heart border",
+      "Under Skirt": "Fleece Lined",
+      "Cantle": "Floral tooling",
+      "Concho": "Silver Conchos",
+      "Tooling": "3/4 tooled",
+      "Tooling Pattern": "Floral tooling",
+      "Color": "Chocolate",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXRS5002",
+    "name": "Chestnut Roper Saddle — Floral Tooled",
+    "type": "saddle",
+    "discipline": "roper",
+    "family": "BXRS",
+    "price": 675,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chestnut",
+    "photoLabel": "Product photo — BXRS5002, Chestnut",
+    "photoSrc": "/images/psc-11.jpg",
+    "galleryLabels": [
+      "Main product photo — BXRS5002"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Roper Saddle",
+      "Horn": "Leather",
+      "Front": "Floral tooling",
+      "Seat & Color": "Padded Chestnut Suede seat",
+      "Seat Jockey": "Semi Heart border tooling",
+      "Fender": "Semi Heart border tooling",
+      "Stirrup": "Leather tooled stirrup",
+      "Skirt": "Floral tooled with heart border",
+      "Under Skirt": "Fleece Lined",
+      "Cantle": "Floral tooling",
+      "Concho": "Silver Conchos",
+      "Tooling": "3/4 tooled",
+      "Tooling Pattern": "Floral tooling",
+      "Color": "Chestnut",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXTRL8001",
+    "name": "Chestnut Roughout Trail Saddle",
+    "type": "saddle",
+    "discipline": "trail",
+    "family": "BXTRL",
+    "price": 925,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chestnut Roughout",
+    "photoLabel": "Product photo — BXTRL8001, Chestnut Roughout",
+    "photoSrc": "/images/psc-12.jpg",
+    "galleryLabels": [
+      "Main product photo — BXTRL8001"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Trail Saddle",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Chestnut Roughout",
+      "Seat & Color": "Padded Seat, Chestnut Roughout",
+      "Seat Jockey": "Chestnut Roughout",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Full Skirt, Chestnut Roughout",
+      "Under Skirt": "Wool Felt",
+      "Cantle": "Chestnut Roughout",
+      "Concho": "Silver",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Chestnut Roughout",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXTRL8000",
+    "name": "Black Roughout Trail Saddle",
+    "type": "saddle",
+    "discipline": "trail",
+    "family": "BXTRL",
+    "price": 905,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Black Roughout",
+    "photoLabel": "Product photo — BXTRL8000, Black Roughout",
+    "photoSrc": "/images/psc-13.jpg",
+    "galleryLabels": [
+      "Main product photo — BXTRL8000"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Trail Saddle",
+      "Horn": "Leather Wrapped Horn",
+      "Front": "Black Roughout",
+      "Seat & Color": "Padded Seat, Black Roughout",
+      "Seat Jockey": "Black Roughout",
+      "Fender": "Traditional",
+      "Stirrup": "Aluminium",
+      "Skirt": "Full Skirt, Black Roughout",
+      "Under Skirt": "Wool Felt",
+      "Cantle": "Black Roughout",
+      "Concho": "Silver",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Black Roughout",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4020",
+    "name": "Chestnut Spectrum Signature Saddle",
+    "type": "saddle",
+    "discipline": "spectrum",
+    "family": "BXBR",
+    "price": 680,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chestnut",
+    "photoLabel": "Product photo — BXBR 4020, Chestnut",
+    "photoSrc": "/images/psc-14.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4020"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Spectrum Signature",
+      "Horn": "Leather Wrapped, Silver Cap",
+      "Front": "Top-Grain Chestnut",
+      "Seat & Color": "Suede Seat, Chestnut",
+      "Seat Jockey": "Top-Grain Chestnut",
+      "Fender": "Traditional, Hand-Tooled",
+      "Stirrup": "Silver-Laced Wood",
+      "Skirt": "Full Skirt, Hand-Tooled",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Hand-Tooled, Silver Overlay",
+      "Concho": "Sterling Silver Sunflower",
+      "Tooling": "Full Floral, Hand-Tooled",
+      "Tooling Pattern": "Floral",
+      "Color": "Chestnut",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    },
+    "popular": true
+  },
+  {
+    "sku": "BXBR 4019",
+    "name": "Black Spectrum Signature Saddle",
+    "type": "saddle",
+    "discipline": "spectrum",
+    "family": "BXBR",
+    "price": 675,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black",
+    "photoLabel": "Product photo — BXBR 4019, Black",
+    "photoSrc": "/images/psc-15.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4019"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Spectrum Signature",
+      "Horn": "Leather Wrapped, Silver Cap",
+      "Front": "Top-Grain Black",
+      "Seat & Color": "Suede Seat, Black",
+      "Seat Jockey": "Top-Grain Black",
+      "Fender": "Traditional, Hand-Tooled",
+      "Stirrup": "Silver-Laced Wood",
+      "Skirt": "Full Skirt, Hand-Tooled",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Hand-Tooled, Silver Overlay",
+      "Concho": "Sterling Silver Sunflower",
+      "Tooling": "Full Floral, Hand-Tooled",
+      "Tooling Pattern": "Floral",
+      "Color": "Black",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4018",
+    "name": "Tan Spectrum Signature Saddle",
+    "type": "saddle",
+    "discipline": "spectrum",
+    "family": "BXBR",
+    "price": 695,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Tan",
+    "photoLabel": "Product photo — BXBR 4018, Tan",
+    "photoSrc": "/images/psc-16.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4018"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Spectrum Signature",
+      "Horn": "Leather Wrapped, Silver Cap",
+      "Front": "Top-Grain Tan",
+      "Seat & Color": "Suede Seat, Tan",
+      "Seat Jockey": "Top-Grain Tan",
+      "Fender": "Traditional, Hand-Tooled",
+      "Stirrup": "Silver-Laced Wood",
+      "Skirt": "Full Skirt, Hand-Tooled",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Hand-Tooled, Silver Overlay",
+      "Concho": "Sterling Silver Sunflower",
+      "Tooling": "Full Floral, Hand-Tooled",
+      "Tooling Pattern": "Floral",
+      "Color": "Tan",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4009",
+    "name": "Chocolate Spectrum Signature Saddle",
+    "type": "saddle",
+    "discipline": "spectrum",
+    "family": "BXBR",
+    "price": 630,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chocolate",
+    "photoLabel": "Product photo — BXBR 4009, Chocolate",
+    "photoSrc": "/images/psc-33.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4009"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Spectrum Signature",
+      "Horn": "Leather Wrapped, Silver Cap",
+      "Front": "Top-Grain Chocolate",
+      "Seat & Color": "Suede Seat, Chocolate",
+      "Seat Jockey": "Top-Grain Chocolate",
+      "Fender": "Traditional, Hand-Tooled",
+      "Stirrup": "Silver-Laced Wood",
+      "Skirt": "Full Skirt, Hand-Tooled",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Hand-Tooled, Silver Overlay",
+      "Concho": "Sterling Silver Sunflower",
+      "Tooling": "Full Floral, Hand-Tooled",
+      "Tooling Pattern": "Floral",
+      "Color": "Chocolate",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4008",
+    "name": "Chestnut Spectrum Signature Saddle II",
+    "type": "saddle",
+    "discipline": "spectrum",
+    "family": "BXBR",
+    "price": 630,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chestnut",
+    "photoLabel": "Product photo — BXBR 4008, Chestnut",
+    "photoSrc": "/images/psc-34.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4008"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Spectrum Signature",
+      "Horn": "Leather Wrapped, Silver Cap",
+      "Front": "Top-Grain Chestnut",
+      "Seat & Color": "Suede Seat, Chestnut",
+      "Seat Jockey": "Top-Grain Chestnut",
+      "Fender": "Traditional, Hand-Tooled",
+      "Stirrup": "Silver-Laced Wood",
+      "Skirt": "Full Skirt, Hand-Tooled",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Hand-Tooled, Silver Overlay",
+      "Concho": "Sterling Silver Sunflower",
+      "Tooling": "Full Floral, Hand-Tooled",
+      "Tooling Pattern": "Floral",
+      "Color": "Chestnut",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4007",
+    "name": "Black Spectrum Signature Saddle II",
+    "type": "saddle",
+    "discipline": "spectrum",
+    "family": "BXBR",
+    "price": 630,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black",
+    "photoLabel": "Product photo — BXBR 4007, Black",
+    "photoSrc": "/images/psc-35.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4007"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Spectrum Signature",
+      "Horn": "Leather Wrapped, Silver Cap",
+      "Front": "Top-Grain Black",
+      "Seat & Color": "Suede Seat, Black",
+      "Seat Jockey": "Top-Grain Black",
+      "Fender": "Traditional, Hand-Tooled",
+      "Stirrup": "Silver-Laced Wood",
+      "Skirt": "Full Skirt, Hand-Tooled",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Hand-Tooled, Silver Overlay",
+      "Concho": "Sterling Silver Sunflower",
+      "Tooling": "Full Floral, Hand-Tooled",
+      "Tooling Pattern": "Floral",
+      "Color": "Black",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4006",
+    "name": "Brown Spectrum Signature Saddle",
+    "type": "saddle",
+    "discipline": "spectrum",
+    "family": "BXBR",
+    "price": 630,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Brown",
+    "photoLabel": "Product photo — BXBR 4006, Brown",
+    "photoSrc": "/images/psc-36.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4006"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Spectrum Signature",
+      "Horn": "Leather Wrapped, Silver Cap",
+      "Front": "Top-Grain Brown",
+      "Seat & Color": "Suede Seat, Brown",
+      "Seat Jockey": "Top-Grain Brown",
+      "Fender": "Traditional, Hand-Tooled",
+      "Stirrup": "Silver-Laced Wood",
+      "Skirt": "Full Skirt, Hand-Tooled",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Hand-Tooled, Silver Overlay",
+      "Concho": "Sterling Silver Sunflower",
+      "Tooling": "Full Floral, Hand-Tooled",
+      "Tooling Pattern": "Floral",
+      "Color": "Brown",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXBR 4005",
+    "name": "Tan Spectrum Signature Saddle II",
+    "type": "saddle",
+    "discipline": "spectrum",
+    "family": "BXBR",
+    "price": 630,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Tan",
+    "photoLabel": "Product photo — BXBR 4005, Tan",
+    "photoSrc": "/images/psc-37.jpg",
+    "galleryLabels": [
+      "Main product photo — BXBR 4005"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Spectrum Signature",
+      "Horn": "Leather Wrapped, Silver Cap",
+      "Front": "Top-Grain Tan",
+      "Seat & Color": "Suede Seat, Tan",
+      "Seat Jockey": "Top-Grain Tan",
+      "Fender": "Traditional, Hand-Tooled",
+      "Stirrup": "Silver-Laced Wood",
+      "Skirt": "Full Skirt, Hand-Tooled",
+      "Under Skirt": "Real Sheep fur Lined",
+      "Cantle": "Hand-Tooled, Silver Overlay",
+      "Concho": "Sterling Silver Sunflower",
+      "Tooling": "Full Floral, Hand-Tooled",
+      "Tooling Pattern": "Floral",
+      "Color": "Tan",
+      "Tree": "Wooden rawhide/fiberglass, 5-yr warranty"
+    },
+    "variants": {
+      "Size": [
+        "12\"",
+        "13\"",
+        "14\"",
+        "15\"",
+        "15.5\"",
+        "16\""
+      ],
+      "Gullet Size": [
+        "Regular",
+        "Wide",
+        "Extra Wide"
+      ],
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ],
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ],
+      "Bar Angle": [
+        "Semi Quarter Horse",
+        "Full Quarter Horse"
+      ]
+    },
+    "defaultVariants": {
+      "Size": "15\"",
+      "Gullet Size": "Regular",
+      "Matching Tackset": "None",
+      "Matching Rear Cinch": "None",
+      "Bar Angle": "Semi Quarter Horse"
+    }
+  },
+  {
+    "sku": "BXHS030",
+    "name": "Black Roughout Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 99,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black Roughout",
+    "photoLabel": "Product photo — BXHS030, Black Roughout",
+    "photoSrc": "/images/psc-17.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS030"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Black Roughout",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Black Roughout",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS029",
+    "name": "Chestnut Roughout Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 99,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chestnut Roughout",
+    "photoLabel": "Product photo — BXHS029, Chestnut Roughout",
+    "photoSrc": "/images/psc-18.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS029"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Chestnut Roughout",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Chestnut Roughout",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS028",
+    "name": "Tan Roughout Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 90,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Tan Roughout",
+    "photoLabel": "Product photo — BXHS028, Tan Roughout",
+    "photoSrc": "/images/psc-19.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS028"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Tan Roughout",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Tan Roughout",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS027",
+    "name": "Black & Turquoise Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 105,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black with Turquoise",
+    "photoLabel": "Product photo — BXHS027, Black with Turquoise",
+    "photoSrc": "/images/psc-20.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS027"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Black with Turquoise",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Black with Turquoise",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS026",
+    "name": "Brown Floral-Tooled Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 105,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Brown Floral Tooled",
+    "photoLabel": "Product photo — BXHS026, Brown Floral Tooled",
+    "photoSrc": "/images/psc-21.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS026"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Brown Floral Tooled",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Brown Floral Tooled",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS025",
+    "name": "Chocolate Roughout Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 100,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chocolate Roughout",
+    "photoLabel": "Product photo — BXHS025, Chocolate Roughout",
+    "photoSrc": "/images/psc-22.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS025"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Chocolate Roughout",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Chocolate Roughout",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS024",
+    "name": "Black Roughout Tack Set II",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 105,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black Roughout",
+    "photoLabel": "Product photo — BXHS024, Black Roughout",
+    "photoSrc": "/images/psc-23.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS024"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Black Roughout",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Black Roughout",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS023",
+    "name": "Chestnut Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 105,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Chestnut",
+    "photoLabel": "Product photo — BXHS023, Chestnut",
+    "photoSrc": "/images/psc-24.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS023"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Chestnut",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Chestnut",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS022",
+    "name": "Tan Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 95,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Tan",
+    "photoLabel": "Product photo — BXHS022, Tan",
+    "photoSrc": "/images/psc-25.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS022"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Tan",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Tan",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS021",
+    "name": "Brown Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 95,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Brown",
+    "photoLabel": "Product photo — BXHS021, Brown",
+    "photoSrc": "/images/psc-26.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS021"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Brown",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Brown",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXHS020",
+    "name": "Black & Silver Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BXHS",
+    "price": 120,
+    "stockStatus": "made-to-order",
+    "leadTime": "28–31 days",
+    "quickSpec": "Black with Silver",
+    "photoLabel": "Product photo — BXHS020, Black with Silver",
+    "photoSrc": "/images/psc-27.jpg",
+    "galleryLabels": [
+      "Main product photo — BXHS020"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Black with Silver",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Black with Silver",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BX-FF01",
+    "name": "Flaming Flower Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BX-FF",
+    "price": 99,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Flaming Flower",
+    "photoLabel": "Product photo — BX-FF01, Flaming Flower",
+    "photoSrc": "/images/psc-28.jpg",
+    "galleryLabels": [
+      "Main product photo — BX-FF01"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Flaming Flower",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Flaming Flower",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BX-FD01",
+    "name": "Floral Desert Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BX-FD",
+    "price": 99,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Floral Desert",
+    "photoLabel": "Product photo — BX-FD01, Floral Desert",
+    "photoSrc": "/images/psc-29.jpg",
+    "galleryLabels": [
+      "Main product photo — BX-FD01"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Floral Desert",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Floral Desert",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BX-MB01",
+    "name": "Multicolor Beaded Tack Set",
+    "type": "tack",
+    "category": "Tack Set",
+    "family": "BX-MB",
+    "price": 90,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Multicolor Beaded",
+    "photoLabel": "Product photo — BX-MB01, Multicolor Beaded",
+    "photoSrc": "/images/psc-30.jpg",
+    "galleryLabels": [
+      "Main product photo — BX-MB01"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Multicolor Beaded",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Multicolor Beaded",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Rear Cinch": [
+        "None",
+        "+ Add rear cinch — $65"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Rear Cinch": "None"
+    }
+  },
+  {
+    "sku": "BXPAD001",
+    "name": "Natural Wool Felt Saddle Pad",
+    "type": "tack",
+    "category": "Saddle Pad",
+    "family": "BXPAD",
+    "price": 135,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Natural Wool Felt",
+    "photoLabel": "Product photo — BXPAD001, Natural Wool Felt",
+    "photoSrc": "/images/psc-31.jpg",
+    "galleryLabels": [
+      "Main product photo — BXPAD001"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Saddle Pad",
+      "Horn": "—",
+      "Front": "—",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "Wool Felt",
+      "Cantle": "—",
+      "Concho": "—",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Natural Wool Felt",
+      "Tree": "—"
+    },
+    "variants": {},
+    "defaultVariants": {}
+  },
+  {
+    "sku": "BXPAD002",
+    "name": "Teal-Trim Wool Felt Saddle Pad",
+    "type": "tack",
+    "category": "Saddle Pad",
+    "family": "BXPAD",
+    "price": 130,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Natural Wool Felt, Teal Trim",
+    "photoLabel": "Product photo — BXPAD002, Natural Wool Felt, Teal Trim",
+    "photoSrc": "/images/psc-32.jpg",
+    "galleryLabels": [
+      "Main product photo — BXPAD002"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Saddle Pad",
+      "Horn": "—",
+      "Front": "—",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "Wool Felt",
+      "Cantle": "—",
+      "Concho": "—",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Natural Wool Felt, Teal Trim",
+      "Tree": "—"
+    },
+    "variants": {},
+    "defaultVariants": {}
+  },
+  {
+    "sku": "BXTC001",
+    "name": "Tan Roughout Breastplate",
+    "type": "tack",
+    "category": "Breastplate",
+    "family": "BXTC",
+    "price": 100,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Tan Roughout",
+    "photoLabel": "Product photo — BXTC001, Tan Roughout",
+    "photoSrc": "/images/psc-38.jpg",
+    "galleryLabels": [
+      "Main product photo — BXTC001"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Breastplate",
+      "Horn": "—",
+      "Front": "Tan Roughout",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Antique Brass",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Tan Roughout",
+      "Tree": "—"
+    },
+    "variants": {},
+    "defaultVariants": {}
+  },
+  {
+    "sku": "BXTC002",
+    "name": "Black Roughout Breastplate",
+    "type": "tack",
+    "category": "Breastplate",
+    "family": "BXTC",
+    "price": 100,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Black Roughout",
+    "photoLabel": "Product photo — BXTC002, Black Roughout",
+    "photoSrc": "/images/psc-39.jpg",
+    "galleryLabels": [
+      "Main product photo — BXTC002"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Breastplate",
+      "Horn": "—",
+      "Front": "Black Roughout",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Antique Brass",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Black Roughout",
+      "Tree": "—"
+    },
+    "variants": {},
+    "defaultVariants": {}
+  },
+  {
+    "sku": "BXTC003",
+    "name": "Chestnut Breastplate",
+    "type": "tack",
+    "category": "Breastplate",
+    "family": "BXTC",
+    "price": 95,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Chestnut",
+    "photoLabel": "Product photo — BXTC003, Chestnut",
+    "photoSrc": "/images/psc-40.jpg",
+    "galleryLabels": [
+      "Main product photo — BXTC003"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Breastplate",
+      "Horn": "—",
+      "Front": "Chestnut",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Antique Brass",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Chestnut",
+      "Tree": "—"
+    },
+    "variants": {},
+    "defaultVariants": {}
+  },
+  {
+    "sku": "BXWB 01",
+    "name": "Tan Roughout Western Bag Tote",
+    "type": "tack",
+    "category": "Western Bag",
+    "family": "BXWB",
+    "price": 145,
+    "stockStatus": "ships-now",
+    "leadTime": "25–28 days",
+    "quickSpec": "Tan Roughout Tote",
+    "photoLabel": "Product photo — BXWB 01, Tan Roughout tote",
+    "galleryLabels": [
+      "Main product photo — BXWB 01"
+    ],
+    "builderPlate": {
+      "Type": "Bnx Tack Set",
+      "Horn": "—",
+      "Front": "Tan Roughout",
+      "Seat & Color": "—",
+      "Seat Jockey": "—",
+      "Fender": "—",
+      "Stirrup": "—",
+      "Skirt": "—",
+      "Under Skirt": "—",
+      "Cantle": "—",
+      "Concho": "Silver Concho",
+      "Tooling": "None",
+      "Tooling Pattern": "—",
+      "Color": "Tan Roughout",
+      "Tree": "—"
+    },
+    "variants": {
+      "Matching Tackset": [
+        "None",
+        "+ Add matching tackset — $180"
+      ]
+    },
+    "defaultVariants": {
+      "Matching Tackset": "None"
+    }
+  }
+]

@@ -1,0 +1,380 @@
+<title>Homepage 1</title>
+<style>
+  :root{
+    --espresso:#1C140D;
+    --espresso-soft:#2B2019;
+    --parchment:#F3ECDD;
+    --parchment-deep:#E9DFC9;
+    --brass:#B98A3E;
+    --brass-bright:#D9AE5F;
+    --oxblood:#6E2A28;
+    --ink:#2B2019;
+    --hairline:rgba(43,32,25,0.16);
+    --hairline-on-dark:rgba(243,236,221,0.18);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size:17px;
+    line-height:1.6;
+    padding:0 24px;
+  }
+  @media (min-width:900px){ body{ padding:0 56px; } }
+
+  h1,h2,h3{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600;
+    color:var(--espresso);
+    margin:0;
+    text-wrap:balance;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+
+  a{color:inherit;}
+  img{display:block;max-width:100%;}
+
+  .wrap{max-width:1180px;margin:0 auto;}
+  .rule{height:1px;background:var(--hairline);}
+  .rule--dark{background:var(--hairline-on-dark);}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-block:22px;
+    gap:16px;flex-wrap:wrap;
+  }
+  .nav__mark{
+    font-family:'Fraunces', serif;font-weight:600;font-size:20px;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .nav__mark span{
+    font-family:'Space Mono', monospace;font-size:9px;letter-spacing:0.24em;
+    color:var(--brass);
+  }
+  .nav__links{display:flex;gap:32px;font-size:14px;}
+  @media (max-width:760px){ .nav__links{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+    padding-block:32px 64px;
+  }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr;gap:32px;} }
+
+  .hero__title{
+    font-size:clamp(38px,5.6vw,68px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  .hero__title em{
+    font-style:italic;color:var(--brass);
+  }
+  .hero__sub{
+    max-width:440px;margin-top:22px;font-size:17px;color:var(--espresso-soft);opacity:0.85;
+  }
+  .hero__actions{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+    padding:15px 26px;border-radius:1px;border:1px solid var(--espresso);
+    background:var(--espresso);color:var(--parchment);
+    display:inline-block;
+  }
+  .btn--ghost{background:none;color:var(--espresso);}
+  .hero__figure{position:relative;}
+  .hero__figure img{
+    width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;
+    filter:saturate(0.72) sepia(0.1) contrast(1.05);
+  }
+  .hero__plate{
+    position:absolute;left:-18px;bottom:-18px;
+    background:var(--espresso);color:var(--parchment);
+    padding:16px 22px;max-width:220px;
+    font-family:'Space Mono', monospace;font-size:11px;line-height:1.7;letter-spacing:0.02em;
+  }
+  .hero__plate b{display:block;font-size:9px;letter-spacing:0.18em;color:var(--brass-bright);text-transform:uppercase;margin-bottom:6px;}
+  @media (max-width:520px){ .hero__plate{position:static;margin-top:14px;max-width:none;} }
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    display:flex;flex-wrap:wrap;gap:28px 40px;
+    padding-block:26px;
+    font-family:'Space Mono', monospace;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--espresso-soft);
+  }
+  .trust span{color:var(--brass);margin-right:8px;}
+
+  /* ---------- Section shell ---------- */
+  .section{padding-block:72px;}
+  .section__head{
+    display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:end;margin-bottom:44px;
+  }
+  .section__num{
+    font-family:'Space Mono', monospace;font-size:13px;color:var(--brass);
+    border:1px solid var(--hairline);padding:6px 10px;height:fit-content;
+  }
+  .section__title{font-size:clamp(26px,3.4vw,38px);}
+
+  /* ---------- Disciplines ---------- */
+  .disc-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);
+    border:1px solid var(--hairline);
+  }
+  @media (max-width:760px){ .disc-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:460px){ .disc-grid{grid-template-columns:1fr;} }
+  .disc-card{background:var(--parchment);padding:26px 22px;position:relative;overflow:hidden;}
+  .disc-card__figure{aspect-ratio:5/4;overflow:hidden;margin-bottom:18px;background:var(--parchment-deep);}
+  .disc-card__figure img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:saturate(0.7) sepia(0.08);}
+  .disc-card__eyebrow{font-family:'Space Mono', monospace;font-size:10px;letter-spacing:0.14em;color:var(--brass);text-transform:uppercase;}
+  .disc-card__name{font-family:'Fraunces', serif;font-weight:600;font-size:21px;margin-top:6px;}
+  .disc-card__desc{font-size:14.5px;margin-top:8px;opacity:0.78;}
+
+  /* ---------- Story / craft ---------- */
+  .story{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;align-items:center;
+  }
+  @media (max-width:900px){ .story{grid-template-columns:1fr;gap:36px;} }
+  .story__figure{aspect-ratio:4/5;overflow:hidden;}
+  .story__figure img{width:100%;height:100%;object-fit:cover;filter:saturate(0.65) sepia(0.12) contrast(1.04);}
+  .story__quote{
+    font-family:'Fraunces', serif;font-style:italic;font-weight:500;
+    font-size:clamp(22px,2.6vw,30px);line-height:1.3;color:var(--espresso);
+  }
+  .story__body{margin-top:24px;max-width:520px;font-size:16px;opacity:0.85;}
+  .story__stats{display:flex;gap:34px;margin-top:32px;flex-wrap:wrap;}
+  .story__stat b{display:block;font-family:'Fraunces', serif;font-size:26px;color:var(--brass);}
+  .story__stat span{font-family:'Space Mono', monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.65;}
+
+  /* ---------- Price argument ---------- */
+  .price{
+    background:var(--espresso);color:var(--parchment);
+    margin-inline:-24px;padding:72px 24px;
+  }
+  @media (min-width:900px){ .price{margin-inline:-56px;padding:88px 56px;} }
+  .price .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  @media (max-width:820px){ .price .wrap{grid-template-columns:1fr;} }
+  .price h2{color:var(--parchment);}
+  .price p{opacity:0.82;margin-top:18px;max-width:460px;}
+  .price__figure{
+    font-family:'Fraunces', serif;font-size:clamp(48px,7vw,88px);color:var(--brass-bright);line-height:1;
+  }
+  .price__figure sup{font-size:0.4em;top:-0.6em;}
+  .price__rows{border-top:1px solid var(--hairline-on-dark);margin-top:26px;}
+  .price__row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--hairline-on-dark);font-size:14.5px;}
+  .price__row span:first-child{opacity:0.6;font-family:'Space Mono', monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;}
+
+  /* ---------- Testimonials ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline);}
+  @media (max-width:820px){ .quotes{grid-template-columns:1fr;} }
+  .quote-card{background:var(--parchment);padding:32px 26px;}
+  .quote-card__stars{color:var(--brass);letter-spacing:2px;font-size:13px;}
+  .quote-card p{font-family:'Fraunces', serif;font-style:italic;font-size:17px;margin-top:14px;line-height:1.45;}
+  .quote-card__by{font-family:'Space Mono', monospace;font-size:10.5px;letter-spacing:0.05em;text-transform:uppercase;opacity:0.6;margin-top:16px;}
+
+  /* ---------- Final CTA ---------- */
+  .cta{text-align:center;padding-block:96px;}
+  .cta h2{font-size:clamp(34px,5vw,58px);}
+  .cta p{max-width:440px;margin:18px auto 0;opacity:0.8;}
+  .cta .btn{margin-top:32px;}
+
+  /* ---------- Footer ---------- */
+  .footer{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
+    padding-block:30px;font-family:'Space Mono', monospace;font-size:11px;letter-spacing:0.04em;opacity:0.6;
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="wrap">
+  <nav class="nav">
+    <div class="nav__mark">Balius &amp; Xanthus <span>SADDLERY, KANPUR</span></div>
+    <div class="nav__links">
+      <a href="#disciplines">Saddles</a>
+      <a href="#craft">The Workshop</a>
+      <a href="#price">Pricing</a>
+      <a href="#reviews">Ridden By</a>
+    </div>
+    <a href="#" class="btn btn--ghost" style="padding:10px 18px;">Build Yours</a>
+  </nav>
+</div>
+<div class="rule"></div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow" style="margin-bottom:18px;">Plate No. 001 — Est. 2003</div>
+      <h1 class="hero__title">Named for horses<br>that could not die.<br><em>Built for the one you ride.</em></h1>
+      <p class="hero__sub">Every BnX saddle is cut, tooled, and stitched by hand in Swaroop Nagar, Kanpur — ten craftsmen, one family, twenty-three years at the bench. From $625, in 28–31 days.</p>
+      <div class="hero__actions">
+        <a href="#" class="btn">Start Your Build →</a>
+        <a href="#" class="btn btn--ghost">See the Workshop</a>
+      </div>
+    </div>
+    <div class="hero__figure">
+      <img src="images/blackTealMain.jpg" alt="Black roughout barrel saddle with teal buckstitch">
+      <div class="hero__plate"><b>Builder's Plate</b>Tree: hand-built, rawhide &amp; fibreglass<br>Warranty: 5 years<br>Bench: Kanpur, India</div>
+    </div>
+  </section>
+</div>
+
+<div class="rule"></div>
+<div class="wrap">
+  <div class="trust">
+    <div><span>—</span>23 Years, One Family</div>
+    <div><span>—</span>We Build Our Own Trees</div>
+    <div><span>—</span>5-Year Tree Warranty</div>
+    <div><span>—</span>Shipped Worldwide</div>
+  </div>
+</div>
+<div class="rule"></div>
+
+<div class="wrap">
+  <section class="section" id="disciplines">
+    <div class="section__head">
+      <div class="section__num">02</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">By Discipline</div>
+        <h2 class="section__title">Six trees, cut differently.</h2>
+      </div>
+    </div>
+    <div class="disc-grid">
+      <div class="disc-card">
+        <div class="disc-card__figure"><img src="images/blackWhiteStitch.jpg" alt="Barrel saddle, black roughout with white stitch"></div>
+        <div class="disc-card__eyebrow">Speed</div>
+        <div class="disc-card__name">Barrel</div>
+        <div class="disc-card__desc">Deep seat, low horn, tight tree fit for speed around the can.</div>
+      </div>
+      <div class="disc-card">
+        <div class="disc-card__figure"><img src="images/navyWhiteStitch.jpg" alt="Lightweight saddle, navy with white stitch"></div>
+        <div class="disc-card__eyebrow">Trim</div>
+        <div class="disc-card__name">Lightweight</div>
+        <div class="disc-card__desc">Trimmed skirts and slimmer trees — less bulk, same fit.</div>
+      </div>
+      <div class="disc-card">
+        <div class="disc-card__figure"><img src="images/chestnutTooled.jpg" alt="Ranch saddle, chestnut hand-tooled leather"></div>
+        <div class="disc-card__eyebrow">All Day</div>
+        <div class="disc-card__name">Ranch</div>
+        <div class="disc-card__desc">Full skirts, all-day comfort — built for real work.</div>
+      </div>
+      <div class="disc-card">
+        <div class="disc-card__figure"><img src="images/plainBlack.jpg" alt="Roper saddle, plain black leather"></div>
+        <div class="disc-card__eyebrow">The Catch</div>
+        <div class="disc-card__name">Roper</div>
+        <div class="disc-card__desc">Reinforced horn and tree for the jerk of a catch.</div>
+      </div>
+      <div class="disc-card">
+        <div class="disc-card__figure"><img src="images/brownFloralTooled.jpg" alt="Trail saddle, brown floral tooled leather"></div>
+        <div class="disc-card__eyebrow">The Miles</div>
+        <div class="disc-card__name">Trail</div>
+        <div class="disc-card__desc">All-day cushion for the miles between camps.</div>
+      </div>
+      <div class="disc-card">
+        <div class="disc-card__figure"><img src="images/greenSignature.jpg" alt="Spectrum signature saddle, green top-grain leather"></div>
+        <div class="disc-card__eyebrow">Signature</div>
+        <div class="disc-card__name">Spectrum</div>
+        <div class="disc-card__desc">Our premium line — top-grain hides, hand tooling throughout.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="rule"></div>
+
+<div class="wrap">
+  <section class="section" id="craft">
+    <div class="story">
+      <div class="story__figure"><img src="images/8apr-50.jpg" alt="Finished saddle mounted on a stand, wide workshop shot"></div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px;">Swaroop Nagar, Kanpur</div>
+        <p class="story__quote">"Achilles rode two horses that could not die — Balius and Xanthus. We took the name because it's the standard, not the story."</p>
+        <p class="story__body">Ten men, one bench each, none with less than fifteen years at it. We build our own trees — wooden, wrapped in rawhide, reinforced with fibreglass — which is the part almost nobody does at this price. Most saddle shops order a tree from a catalogue. Ours are shaped here, by hand, which is why we can build to your horse's back instead of to a size chart.</p>
+        <div class="story__stats">
+          <div class="story__stat"><b>23</b><span>Years, One Family</span></div>
+          <div class="story__stat"><b>10</b><span>Craftsmen at the Bench</span></div>
+          <div class="story__stat"><b>5</b><span>Year Tree Warranty</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:var(--brass-bright);margin-bottom:16px;">Why It Costs What It Costs</div>
+      <h2>A custom saddle for the price of a factory one.</h2>
+      <p>In the US, "custom" usually starts north of $3,000 and takes months. Ours starts at $625 and takes 28–31 days — because there's no distributor, no importer, and no tack-store markup between our bench and your barn.</p>
+    </div>
+    <div>
+      <div class="price__figure">$625<sup>+</sup></div>
+      <div class="price__rows">
+        <div class="price__row"><span>Lead Time</span><span>28–31 Days</span></div>
+        <div class="price__row"><span>Ships Now Items</span><span>Within 48 Hours</span></div>
+        <div class="price__row"><span>Tree</span><span>Hand-Built, In-House</span></div>
+        <div class="price__row"><span>You See It Built</span><span>Photos at Every Stage</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section" id="reviews">
+    <div class="section__head">
+      <div class="section__num">04</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Ridden By</div>
+        <h2 class="section__title">Three continents, one bench.</h2>
+      </div>
+    </div>
+    <div class="quotes">
+      <div class="quote-card">
+        <div class="quote-card__stars">★★★★★</div>
+        <p>"Absolutely loved my saddle! Everyone was very nice and patient and it fits my horse absolutely perfect!"</p>
+        <div class="quote-card__by">Brooklyn Johnson — Gulf Breeze, Florida</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-card__stars">★★★★★</div>
+        <p>"In love with my new saddle — really good quality, fully customisable, and fast shipping all under $1000!"</p>
+        <div class="quote-card__by">Paris Vycke — Queensland, Australia</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-card__stars">★★★★★</div>
+        <p>"Received my custom tack set and it's absolutely gorgeous! Very well packaged and extremely well made!"</p>
+        <div class="quote-card__by">Tiffany Richards — Vermont</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="rule"></div>
+
+<div class="wrap">
+  <section class="cta">
+    <div class="eyebrow" style="margin-bottom:16px;">Plate No. 002</div>
+    <h2>You dream it.<br>We build it.</h2>
+    <p>Tell us about your horse — breed, build, what's gone wrong with saddles before. We come back with a spec, a price, and a build date, usually the same day.</p>
+    <a href="#" class="btn">Start Your Build →</a>
+  </section>
+
+  <div class="rule"></div>
+  <footer class="footer">
+    <div>Balius &amp; Xanthus Saddlery — 7/158 A, Swaroop Nagar, Kanpur</div>
+    <div>Homepage 1</div>
+  </footer>
+</div>

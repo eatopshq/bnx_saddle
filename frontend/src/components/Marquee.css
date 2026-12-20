@@ -1,0 +1,25 @@
+.bnx-marquee {
+  background: var(--leather-espresso);
+  overflow: hidden;
+  padding: 18px 0;
+}
+
+.bnx-marquee__track {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+  animation: bnx-marquee 24s linear infinite;
+}
+
+.bnx-marquee__track:hover {
+  animation-play-state: paused;
+}
+
+.bnx-marquee__text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--antique-brass);
+  padding-right: 40px;
+}

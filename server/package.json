@@ -1,0 +1,24 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "BnX Saddlery API — thin Express stubs over mock JSON data",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --exec \"node --env-file=.env\" src/index.js",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node --experimental-test-module-mocks --test test/*.test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.0",
+    "cookie": "^2.0.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "nodemailer": "^9.0.3",
+    "pdfkit": "^0.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

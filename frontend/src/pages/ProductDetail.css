@@ -1,0 +1,319 @@
+.bnx-breadcrumb {
+  padding: 16px var(--gutter-mobile) 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+
+@media (min-width: 640px) {
+  .bnx-breadcrumb {
+    padding: 16px var(--gutter) 0;
+  }
+}
+
+.bnx-breadcrumb a {
+  color: var(--leather-espresso);
+}
+
+.bnx-pdp-main {
+  padding: 32px 0 64px;
+}
+
+@media (min-width: 900px) {
+  .bnx-pdp-main {
+    padding: 32px 0 96px;
+  }
+}
+
+.bnx-pdp-main__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .bnx-pdp-main__grid {
+    gap: 56px;
+  }
+}
+
+.bnx-pdp-gallery__main {
+  aspect-ratio: 4 / 5;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.bnx-pdp-gallery__main .bnx-image-slot {
+  transition: transform 0.5s ease;
+}
+
+.bnx-pdp-gallery__main:hover .bnx-image-slot {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bnx-pdp-gallery__main .bnx-image-slot {
+    transition: none;
+  }
+}
+
+.bnx-pdp-gallery__thumbs {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.bnx-pdp-gallery__thumb {
+  flex: 1;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.bnx-pdp-gallery__thumb:hover {
+  transform: translateY(-2px);
+}
+
+.bnx-pdp-gallery__thumb.is-active {
+  border-color: var(--antique-brass);
+  box-shadow: var(--shadow-glow-brass);
+}
+
+.bnx-pdp-buybox__sku {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: var(--tracking-mono-label);
+  color: var(--antique-brass);
+  text-transform: uppercase;
+}
+
+.bnx-pdp-buybox__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 3.6vw, 38px);
+  margin: 8px 0 0;
+  color: var(--leather-espresso);
+}
+
+.bnx-pdp-buybox__price {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.bnx-pdp-buybox__price-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--saddle-tan);
+  margin-top: 4px;
+}
+
+.bnx-pdp-buybox__tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 2px;
+}
+
+.bnx-pdp-buybox__tag--ships-now {
+  background: linear-gradient(100deg, var(--buckstitch-teal), #1F9992);
+  color: var(--rawhide);
+  box-shadow: var(--shadow-sm);
+}
+
+.bnx-pdp-buybox__tag--made-to-order {
+  background: rgba(143, 93, 51, 0.14);
+  color: var(--saddle-tan);
+  border: 1px solid rgba(143, 93, 51, 0.3);
+}
+
+.bnx-pdp-buybox__rule {
+  height: 3px;
+  width: 100%;
+  background-image: repeating-linear-gradient(to right, var(--antique-brass) 0, var(--antique-brass) 10px, transparent 10px, transparent 20px);
+  margin: 24px 0;
+  opacity: 0.9;
+}
+
+.bnx-pdp-buybox__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bnx-pdp-buybox__customize-copy {
+  font-size: 14.5px;
+  line-height: 1.7;
+  opacity: 0.8;
+  margin: 0 0 20px;
+}
+
+.bnx-pdp-buybox__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.bnx-pdp-buybox__qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(34, 25, 18, 0.25);
+  border-radius: 2px;
+}
+
+.bnx-pdp-buybox__qty button {
+  width: 38px;
+  height: 44px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: var(--leather-espresso);
+}
+
+.bnx-pdp-buybox__qty div {
+  width: 36px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.bnx-pdp-buybox__add {
+  flex: 1;
+  min-width: 180px;
+  justify-content: center;
+  border: none;
+}
+
+.bnx-pdp-buybox__ask {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--leather-espresso);
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.bnx-pdp-buybox__meta {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  opacity: 0.75;
+}
+
+.bnx-pdp-plate {
+  background: var(--leather-espresso);
+  color: var(--rawhide);
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
+}
+
+.bnx-pdp-details {
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
+}
+
+@media (min-width: 640px) {
+  .bnx-pdp-plate,
+  .bnx-pdp-details {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+}
+
+.bnx-pdp-details__inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bnx-pdp-details__heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0 0 18px;
+  color: var(--leather-espresso);
+}
+
+.bnx-pdp-details__inner p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--leather-espresso);
+  opacity: 0.85;
+  margin-top: 12px;
+}
+
+.bnx-pdp-details__inner p:first-of-type {
+  margin-top: 0;
+}
+
+.bnx-pdp-related {
+  padding: 0 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+@media (min-width: 900px) {
+  .bnx-pdp-related {
+    padding: 0 0 96px;
+  }
+}
+
+.bnx-pdp-related__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono-label);
+  color: var(--antique-brass);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.bnx-pdp-related__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0;
+  color: var(--leather-espresso);
+}
+
+.bnx-pdp-related__journal .bnx-build-journal {
+  margin-top: 24px;
+}
+
+.bnx-pdp-related__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 639px) {
+  .bnx-pdp-gallery__thumbs {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 6px;
+  }
+
+  .bnx-pdp-gallery__thumb {
+    flex: 0 0 64px;
+    scroll-snap-align: start;
+  }
+
+  .bnx-pdp-gallery__main {
+    touch-action: pan-y;
+  }
+}

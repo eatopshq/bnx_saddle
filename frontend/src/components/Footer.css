@@ -1,0 +1,136 @@
+.bnx-footer {
+  position: relative;
+  background: var(--leather-espresso);
+  color: var(--rawhide);
+  padding: 64px var(--gutter-mobile) 32px;
+  overflow: hidden;
+}
+
+.bnx-footer__watermark {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 320px;
+  height: 320px;
+  color: var(--rawhide);
+  opacity: 0.04;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.bnx-footer__game {
+  position: relative;
+  margin: 0 auto;
+  padding: 44px 0;
+}
+
+.bnx-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+.bnx-footer__brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.bnx-footer__address {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.8;
+}
+
+.bnx-footer__address a {
+  color: var(--rawhide);
+}
+
+.bnx-footer__address a:hover {
+  color: var(--antique-brass);
+}
+
+.bnx-footer__hours {
+  font-size: 13px;
+  opacity: 0.65;
+  margin-top: 12px;
+}
+
+.bnx-footer__whatsapp {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: #4CC98A;
+  font-weight: 500;
+}
+
+.bnx-footer__whatsapp:hover {
+  color: #6DDA9F;
+}
+
+.bnx-footer__social {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bnx-footer__social a {
+  color: var(--antique-brass);
+}
+
+.bnx-footer__currency-note {
+  font-size: 12px;
+  opacity: 0.5;
+  margin-top: 16px;
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.bnx-footer__heading {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--antique-brass);
+  margin-bottom: 14px;
+}
+
+.bnx-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.bnx-footer__links a {
+  color: var(--rawhide);
+}
+
+.bnx-footer__rule {
+  height: 1px;
+  background: var(--hairline-soft);
+  margin-top: 40px;
+  margin-bottom: 20px;
+  max-width: var(--page-max-width);
+}
+
+.bnx-footer__copyright {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+  text-align: center;
+}
+
+.bnx-footer__logo {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 14px;
+}

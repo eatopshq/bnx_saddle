@@ -1,0 +1,38 @@
+.bnx-image-slot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bnx-image-slot-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bnx-image-slot-wrap.bnx-image-slot--circle {
+  border-radius: 50%;
+}
+
+.bnx-image-slot--placeholder-photo {
+  /* Desaturate + warm the random stock photo so it reads as "on brand"
+     rather than clashing with the leather/rawhide palette. */
+  filter: sepia(0.35) saturate(0.7) brightness(0.92);
+}
+
+.bnx-image-slot__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rawhide);
+  background: rgba(34, 25, 18, 0.72);
+  padding: 3px 7px;
+  border-radius: 2px;
+  pointer-events: none;
+}

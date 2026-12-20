@@ -1,0 +1,55 @@
+.bnx-email-capture__heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  margin: 0 0 14px;
+  color: var(--leather-espresso);
+}
+
+.bnx-email-capture__copy {
+  font-size: 14px;
+  opacity: 0.7;
+  margin: 0 0 18px;
+}
+
+.bnx-email-capture__confirm {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--antique-brass-hover);
+}
+
+.bnx-email-capture__form {
+  display: flex;
+  max-width: 380px;
+}
+
+.bnx-email-capture__form input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid rgba(34, 25, 18, 0.3);
+  border-right: none;
+  border-radius: 2px 0 0 2px;
+  font-size: 14px;
+  background: var(--rawhide-card);
+  color: var(--leather-espresso);
+}
+
+.bnx-email-capture__form button {
+  background: var(--antique-brass);
+  color: var(--rawhide);
+  border: none;
+  padding: 12px 22px;
+  border-radius: 0 2px 2px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.bnx-email-capture__form button:hover {
+  background: var(--antique-brass-hover);
+}
+
+.bnx-email-capture__error {
+  color: var(--oxblood);
+  font-size: 13px;
+  margin-top: 8px;
+}

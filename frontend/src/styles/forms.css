@@ -1,0 +1,195 @@
+/* Shared form look — one place for every input, select and textarea on the site.
+   Loaded after the page stylesheets so it wins over their older per-page rules. */
+
+body .bnx-custom-form input,
+body .bnx-custom-form select,
+body .bnx-custom-form textarea,
+body .bnx-policies__form input,
+body .bnx-policies__form textarea,
+body .bnx-customizer__form input,
+body .bnx-customizer__form textarea,
+body .bnx-track__form textarea,
+body .bnx-field,
+body .bnx-searchform__input,
+body .bnx-variant-field select,
+body .bnx-email-capture__form input,
+body .bnx-header__search-bar input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid rgba(34, 25, 18, 0.22);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  background: var(--rawhide);
+  color: var(--leather-espresso);
+  text-transform: none;
+  letter-spacing: normal;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+body .bnx-custom-form input::placeholder,
+body .bnx-custom-form textarea::placeholder,
+body .bnx-policies__form input::placeholder,
+body .bnx-policies__form textarea::placeholder,
+body .bnx-customizer__form input::placeholder,
+body .bnx-customizer__form textarea::placeholder,
+body .bnx-track__form textarea::placeholder,
+body .bnx-field::placeholder,
+body .bnx-searchform__input::placeholder,
+body .bnx-email-capture__form input::placeholder,
+body .bnx-header__search-bar input::placeholder {
+  color: rgba(34, 25, 18, 0.4);
+}
+
+body .bnx-custom-form input:hover,
+body .bnx-custom-form select:hover,
+body .bnx-custom-form textarea:hover,
+body .bnx-policies__form input:hover,
+body .bnx-policies__form textarea:hover,
+body .bnx-customizer__form input:hover,
+body .bnx-customizer__form textarea:hover,
+body .bnx-track__form textarea:hover,
+body .bnx-field:hover,
+body .bnx-searchform__input:hover,
+body .bnx-variant-field select:hover,
+body .bnx-email-capture__form input:hover,
+body .bnx-header__search-bar input:hover {
+  border-color: rgba(176, 134, 55, 0.7);
+}
+
+body .bnx-custom-form input:focus,
+body .bnx-custom-form select:focus,
+body .bnx-custom-form textarea:focus,
+body .bnx-policies__form input:focus,
+body .bnx-policies__form textarea:focus,
+body .bnx-customizer__form input:focus,
+body .bnx-customizer__form textarea:focus,
+body .bnx-track__form textarea:focus,
+body .bnx-field:focus,
+body .bnx-searchform__input:focus,
+body .bnx-variant-field select:focus,
+body .bnx-email-capture__form input:focus,
+body .bnx-header__search-bar input:focus {
+  outline: none;
+  background: var(--rawhide-card);
+  border-color: var(--antique-brass);
+  box-shadow: 0 0 0 3px rgba(176, 134, 55, 0.2);
+}
+
+body .bnx-custom-form textarea,
+body .bnx-policies__form textarea,
+body .bnx-customizer__form textarea,
+body .bnx-track__form textarea,
+body textarea.bnx-field {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Selects: custom arrow */
+body .bnx-custom-form select,
+body .bnx-variant-field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B08637' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+/* Stacked-form spacing for fields that sit directly in a form */
+body .bnx-custom-form,
+body .bnx-customizer__form {
+  gap: 14px;
+}
+
+/* Search page form */
+.bnx-searchform {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  max-width: 520px;
+}
+
+.bnx-searchform .bnx-button { flex: none; }
+
+/* Newsletter signup: input + button as one pill */
+body .bnx-email-capture__form {
+  max-width: 420px;
+}
+
+body .bnx-email-capture__form input {
+  flex: 1;
+  min-width: 0;
+  border-right: 1px solid rgba(34, 25, 18, 0.22);
+  border-radius: 999px 0 0 999px;
+  padding-left: 20px;
+}
+
+body .bnx-email-capture__form button {
+  border-radius: 0 999px 999px 0;
+  padding: 12px 24px;
+  white-space: nowrap;
+}
+
+/* Navbar search bar (dropdown under the header) */
+body .bnx-header__search-bar {
+  gap: 10px;
+  background: var(--rawhide-card);
+}
+
+body .bnx-header__search-bar input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: var(--rawhide);
+}
+
+body .bnx-header__search-bar button {
+  flex: none;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--antique-brass);
+  color: var(--rawhide);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.15s ease;
+}
+
+body .bnx-header__search-bar button:hover {
+  background: var(--antique-brass-hover);
+}
+
+/* Navbar "Search" trigger: no more raw browser button */
+button.bnx-header__utility-link {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: transparent;
+  border: 1px solid rgba(34, 25, 18, 0.25);
+  border-radius: 999px;
+  padding: 6px 14px;
+  line-height: 1;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+button.bnx-header__utility-link:hover,
+button.bnx-header__utility-link[aria-expanded='true'] {
+  border-color: var(--antique-brass);
+  color: var(--antique-brass);
+  background: rgba(176, 134, 55, 0.1);
+}
+
+@media (max-width: 480px) {
+  .bnx-searchform { flex-wrap: wrap; }
+  .bnx-searchform .bnx-button { width: 100%; justify-content: center; }
+}

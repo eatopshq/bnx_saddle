@@ -1,0 +1,112 @@
+.bnx-sort {
+  position: relative;
+  min-width: 220px;
+}
+
+.bnx-sort__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--rawhide-card);
+  color: var(--leather-espresso);
+  border: 1px solid rgba(34, 25, 18, 0.22);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bnx-sort__trigger:hover,
+.bnx-sort__trigger[aria-expanded='true'] {
+  border-color: var(--antique-brass);
+}
+
+.bnx-sort__trigger[aria-expanded='true'] {
+  box-shadow: 0 0 0 3px rgba(176, 134, 55, 0.2);
+}
+
+.bnx-sort__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--saddle-tan);
+  flex: none;
+}
+
+.bnx-sort__value {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bnx-sort__chev {
+  flex: none;
+  color: var(--antique-brass);
+  transition: transform 0.15s ease;
+}
+
+.bnx-sort__trigger[aria-expanded='true'] .bnx-sort__chev {
+  transform: rotate(180deg);
+}
+
+.bnx-sort__menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--rawhide-card);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(34, 25, 18, 0.18);
+  animation: bnx-sort-pop 0.14s ease;
+}
+
+.bnx-sort__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--leather-espresso);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bnx-sort__option:hover {
+  background: rgba(176, 134, 55, 0.14);
+}
+
+.bnx-sort__option.is-selected {
+  font-weight: 600;
+  color: var(--antique-brass-hover);
+  background: rgba(176, 134, 55, 0.1);
+}
+
+@keyframes bnx-sort-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 859px) {
+  .bnx-sort { min-width: 0; width: 100%; }
+  .bnx-sort__trigger { min-height: 40px; }
+  .bnx-sort__menu { left: 0; right: 0; }
+  .bnx-sort__option { padding: 13px 12px; }
+}
