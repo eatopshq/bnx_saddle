@@ -230,4 +230,5 @@ people photography that doesn't exist yet.
   `aria-label`; real `<img alt>` once photography lands
 - No console errors — verified in dev across every route
 #   b n x _ s a d d l e  
+ #   b n x _ s a d d l e  
  
