@@ -82,3 +82,32 @@ export const setTopPick = (sku) =>
 // Custom invoices
 export const generateInvoice = (payload) =>
   request('/api/admin/invoices', { method: 'POST', body: JSON.stringify(payload) })
+
+// Images — shrunk in the browser first (max 1800px, JPEG) so uploads stay small and fast.
+function resizeToDataUrl(file, maxSide = 1800, quality = 0.85) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) return reject(new Error('Please choose an image file.'))
+    const url = URL.createObjectURL(file)
+    const img = new Image()
+    img.onload = () => {
+      URL.revokeObjectURL(url)
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height))
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.round(img.width * scale)
+      canvas.height = Math.round(img.height * scale)
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+      resolve(canvas.toDataURL('image/jpeg', quality))
+    }
+    img.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error('Could not read that image.'))
+    }
+    img.src = url
+  })
+}
+
+export async function uploadImage(file) {
+  const image = await resizeToDataUrl(file)
+  const data = await request('/api/admin/uploads', { method: 'POST', body: JSON.stringify({ image, name: file.name }) })
+  return data.url
+}

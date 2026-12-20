@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { listAdminProducts, deleteProduct, bulkUpdateProducts, getAdminSettings, setTopPick } from '../lib/adminApi.js'
+import SortSelect from '../components/SortSelect.jsx'
 import { useConfirm } from './ConfirmDialog.jsx'
 import './admin.css'
 
@@ -9,6 +10,18 @@ const Icon = ({ children }) => (
     {children}
   </svg>
 )
+const SORTS = [
+  { value: 'newest', label: 'Newest first' },
+  { value: 'name', label: 'Name A–Z' },
+  { value: 'sku', label: 'SKU' },
+  { value: 'price-asc', label: 'Price: Low to High' },
+  { value: 'price-desc', label: 'Price: High to Low' },
+  { value: 'stock', label: 'Ships now first' },
+  { value: 'visible', label: 'Visible first' },
+]
+
+const byText = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' })
+
 const StarIcon = () => <Icon><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></Icon>
 const CopyIcon = () => <Icon><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></Icon>
 const TrashIcon = () => <Icon><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>
@@ -23,7 +36,32 @@ export default function AdminProducts() {
   const [bulkBusy, setBulkBusy] = useState(false)
   const [bulkMessage, setBulkMessage] = useState('')
   const navigate = useNavigate()
+  const [query, setQuery] = useState('')
+  const [sortBy, setSortBy] = useState('newest')
   const [confirm, confirmDialog] = useConfirm()
+
+  // `products` arrives newest-first from the API; every sort below keeps that as the tie-breaker.
+  const shown = useMemo(() => {
+    if (!products) return []
+    const needle = query.toLowerCase().trim().split(/\s+/).filter(Boolean)
+    const list = needle.length
+      ? products.filter((p) => {
+          const hay = [p.sku, p.name, p.type, p.discipline, p.category, p.family, p.stockStatus === 'ships-now' ? 'ships now' : 'made to order', p.hidden ? 'hidden' : 'visible']
+            .join(' ')
+            .toLowerCase()
+          return needle.every((w) => hay.includes(w))
+        })
+      : [...products]
+    const cmp = {
+      name: (a, b) => byText(a.name, b.name),
+      sku: (a, b) => byText(a.sku, b.sku),
+      'price-asc': (a, b) => Number(a.price) - Number(b.price),
+      'price-desc': (a, b) => Number(b.price) - Number(a.price),
+      stock: (a, b) => (b.stockStatus === 'ships-now') - (a.stockStatus === 'ships-now'),
+      visible: (a, b) => Boolean(a.hidden) - Boolean(b.hidden),
+    }[sortBy]
+    return cmp ? list.sort(cmp) : list
+  }, [products, query, sortBy])
 
   function load() {
     listAdminProducts()
@@ -59,7 +97,7 @@ export default function AdminProducts() {
   }
 
   function toggleSelectAll() {
-    setSelected((prev) => (prev.size === products.length ? new Set() : new Set(products.map((p) => p.sku))))
+    setSelected((prev) => (shown.length > 0 && shown.every((p) => prev.has(p.sku)) ? new Set() : new Set(shown.map((p) => p.sku))))
   }
 
   async function applyBulk(fields, label) {
@@ -144,15 +182,42 @@ export default function AdminProducts() {
           )}
 
           {topPickMessage && <div style={{ fontSize: 13.5, margin: '0 0 12px' }}>{topPickMessage}</div>}
+          <div className="bnx-admin-toolbar">
+            <div className="bnx-admin-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" />
+                <line x1="20" y1="20" x2="15" y2="15" />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search SKU, name, type, discipline…"
+                aria-label="Search products"
+              />
+              {query && (
+                <button type="button" onClick={() => setQuery('')} aria-label="Clear search">
+                  ×
+                </button>
+              )}
+            </div>
+            <SortSelect value={sortBy} onChange={setSortBy} options={SORTS} label="Sort" />
+            <span className="bnx-admin-toolbar__count">
+              {shown.length === products.length ? `${products.length} products` : `${shown.length} of ${products.length}`}
+            </span>
+          </div>
+
+          {shown.length === 0 && <div className="bnx-admin__empty">No products match “{query}”.</div>}
+
           <label className="bnx-admin-selectall">
-            <input type="checkbox" checked={selected.size === products.length} onChange={toggleSelectAll} />
-            <span>{selected.size === products.length ? 'Deselect all' : 'Select all'} ({products.length})</span>
+            <input type="checkbox" checked={shown.length > 0 && shown.every((p) => selected.has(p.sku))} onChange={toggleSelectAll} />
+            <span>{shown.length > 0 && shown.every((p) => selected.has(p.sku)) ? 'Deselect all' : 'Select all'} ({shown.length})</span>
           </label>
           <table className="bnx-admin-table bnx-admin-table--clickable bnx-admin-table--selectable">
             <thead>
               <tr>
                 <th>
-                  <input type="checkbox" checked={selected.size === products.length} onChange={toggleSelectAll} />
+                  <input type="checkbox" checked={shown.length > 0 && shown.every((p) => selected.has(p.sku))} onChange={toggleSelectAll} />
                 </th>
                 <th>SKU</th>
                 <th>Name</th>
@@ -164,7 +229,7 @@ export default function AdminProducts() {
               </tr>
             </thead>
             <tbody>
-              {products.map((p) => {
+              {shown.map((p) => {
                 const open = () => navigate(`/admin/products/${encodeURIComponent(p.sku)}`)
                 const stop = (e) => e.stopPropagation()
                 return (

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom'
 import { getAdminProduct, createProduct, updateProduct } from '../lib/adminApi.js'
+import ImageUpload from './ImageUpload.jsx'
 import { useConfirm } from './ConfirmDialog.jsx'
 import './admin.css'
 
@@ -281,10 +282,11 @@ export default function AdminProductForm() {
             Photo label (alt text)
             <input value={fields.photoLabel} onChange={(e) => set('photoLabel', e.target.value)} />
           </label>
-          <label>
-            Photo src (path or URL)
-            <input value={fields.photoSrc} onChange={(e) => set('photoSrc', e.target.value)} placeholder="/images/example.jpg" />
-          </label>
+        </div>
+
+        <div className="bnx-admin-form__field">
+          <span className="bnx-admin-form__label">Main photo</span>
+          <ImageUpload value={fields.photoSrc} onChange={(v) => set('photoSrc', v)} />
         </div>
 
         <label style={{ flexDirection: 'row', alignItems: 'center', gap: '8px' }}>
@@ -312,11 +314,7 @@ export default function AdminProductForm() {
                   value={row.label}
                   onChange={(e) => updateGalleryRow(i, { label: e.target.value })}
                 />
-                <input
-                  placeholder="/images/example.jpg"
-                  value={row.src}
-                  onChange={(e) => updateGalleryRow(i, { src: e.target.value })}
-                />
+                <ImageUpload value={row.src} onChange={(v) => updateGalleryRow(i, { src: v })} />
                 <button type="button" className="bnx-admin-repeat__delete" onClick={() => removeGalleryRow(i)} aria-label="Remove photo">
                   ×
                 </button>
