@@ -134,3 +134,45 @@
   height: 84px;
   margin-bottom: 14px;
 }
+
+/* Phones: a tighter footer */
+@media (max-width: 639px) {
+  .bnx-footer {
+    padding: 32px var(--gutter-mobile) 20px;
+  }
+
+  .bnx-footer__game {
+    padding: 20px 0;
+  }
+
+  .bnx-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+
+  .bnx-footer__grid > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .bnx-footer__brand {
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  .bnx-footer__heading {
+    margin-bottom: 8px;
+  }
+
+  .bnx-footer__links {
+    gap: 4px;
+  }
+
+  .bnx-footer__rule {
+    margin-top: 22px;
+    margin-bottom: 14px;
+  }
+
+  .bnx-footer__currency-note {
+    margin-top: 10px;
+  }
+}

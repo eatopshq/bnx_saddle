@@ -278,3 +278,19 @@
   border-top: 1px solid var(--hairline-soft);
   font-weight: 600;
 }
+
+/* Keep long headings, labels and option text inside narrow screens */
+.bnx-customizer h1,
+.bnx-customizer h2,
+.bnx-customizer h3,
+.bnx-customizer p,
+.bnx-customizer label,
+.bnx-customizer button {
+  overflow-wrap: anywhere;
+}
+
+.bnx-customizer__form,
+.bnx-customizer__main {
+  min-width: 0;
+  max-width: 100%;
+}
