@@ -40,6 +40,9 @@ export default function AdminLayout() {
           <NavLink to="/admin/invoices" className={({ isActive }) => (isActive ? 'is-active' : '')}>
             Invoices
           </NavLink>
+          <NavLink to="/admin/pricing" className={({ isActive }) => (isActive ? 'is-active' : '')}>
+            Pricing
+          </NavLink>
           <NavLink to="/admin/blog" className={({ isActive }) => (isActive ? 'is-active' : '')}>
             Blog
           </NavLink>

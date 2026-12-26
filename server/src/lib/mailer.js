@@ -11,6 +11,9 @@ export const esc = (v) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
 
+/** Order number shown to people: the BX-yy-nnnnn number, or the short id for orders made before numbering. */
+const refOf = (orderId, orderNumber) => orderNumber || refOf(orderId, orderNumber)
+
 const trackButton = (orderId) => `
     <p style="margin:20px 0 0;"><a href="${trackUrl(orderId)}" style="display:inline-block;background:#221912;color:#EAE0CF;text-decoration:none;font-family:'Courier New',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;padding:12px 20px;border-radius:999px;">Track your order &amp; message us</a></p>`
 
@@ -45,7 +48,7 @@ const wrap = (title, bodyHtml) => `
   </div>
 </div>`
 
-export async function sendStageUpdateEmail({ to, customerName, stage, note, orderId }) {
+export async function sendStageUpdateEmail({ to, customerName, stage, note, orderId, orderNumber }) {
   const t = getTransporter()
   if (!t) {
     throw new Error('Email not configured (missing GMAIL_USER/GMAIL_APP_PASSWORD)')
@@ -59,7 +62,7 @@ export async function sendStageUpdateEmail({ to, customerName, stage, note, orde
       <div style="font-family:Georgia,serif;font-size:18px;color:#221912;margin-top:4px;">${label}</div>
       ${note ? `<p style="font-size:14px;color:#221912;opacity:0.85;margin:8px 0 0;">${esc(note)}</p>` : ''}
     </div>
-    <p style="font-size:13px;color:#8A5A34;font-family:'Courier New',monospace;">Order ${orderId.slice(0, 8).toUpperCase()}</p>
+    <p style="font-size:13px;color:#8A5A34;font-family:'Courier New',monospace;">Order ${refOf(orderId, orderNumber)}</p>
     ${trackButton(orderId)}
   `
   return t.sendMail({
@@ -70,7 +73,7 @@ export async function sendStageUpdateEmail({ to, customerName, stage, note, orde
   })
 }
 
-export async function sendShippedEmail({ to, customerName, trackingId, carrier, orderId }) {
+export async function sendShippedEmail({ to, customerName, trackingId, carrier, orderId, orderNumber }) {
   const t = getTransporter()
   if (!t) {
     throw new Error('Email not configured (missing GMAIL_USER/GMAIL_APP_PASSWORD)')
@@ -87,7 +90,7 @@ export async function sendShippedEmail({ to, customerName, trackingId, carrier, 
     </div>
     <p style="font-size:15px;line-height:1.7;color:#221912;">If you have any questions while it's in transit, just reply to this email and we'll be happy to help. Thank you again for your order, we can't wait for you to receive it.</p>
     <p style="font-size:15px;line-height:1.7;color:#221912;">Warm regards,<br />Yatika<br />Sales Manager</p>
-    <p style="font-size:13px;color:#8A5A34;font-family:'Courier New',monospace;">Order ${orderId.slice(0, 8).toUpperCase()}</p>
+    <p style="font-size:13px;color:#8A5A34;font-family:'Courier New',monospace;">Order ${refOf(orderId, orderNumber)}</p>
     ${trackButton(orderId)}
   `
   return t.sendMail({
@@ -118,54 +121,27 @@ export async function sendInvoiceEmail({ to, customerName, invoiceNumber, total,
   })
 }
 
-export async function sendOrderConfirmationEmail({
-  to,
-  customerName,
-  orderId,
-  itemDescription,
-  price,
-  orderDate,
-  expectedShipDate,
-  quotationPdf,
-}) {
+/** Sends the already-rendered confirmation (see lib/confirmation.js) with its build sheet attached. */
+export async function sendOrderConfirmationEmail({ to, orderId, orderNumber, subject, html, buildSheetPdf }) {
   const t = getTransporter()
   if (!t) {
     throw new Error('Email not configured (missing GMAIL_USER/GMAIL_APP_PASSWORD)')
   }
-  const orderNo = orderId.slice(0, 8).toUpperCase()
-  const body = `
-    <p style="font-size:15px;line-height:1.7;color:#221912;">Dear ${esc(customerName)},</p>
-    <p style="font-size:15px;line-height:1.7;color:#221912;">Thank you for your purchase order, ${orderNo}. We are pleased to confirm your order and provide the following details:</p>
-    <div style="background:#EAE0CF;border-left:3px solid #B08637;padding:12px 16px;margin:16px 0;">
-      <div style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:0.1em;color:#B08637;text-transform:uppercase;">Order Summary</div>
-      <table style="margin-top:8px;font-size:14px;color:#221912;">
-        <tr><td style="opacity:0.6;padding-right:12px;">Item(s)</td><td>${esc(itemDescription)}</td></tr>
-        <tr><td style="opacity:0.6;padding-right:12px;">Quantity</td><td>1 pc</td></tr>
-        <tr><td style="opacity:0.6;padding-right:12px;">Price</td><td>$${Number(price).toFixed(2)}</td></tr>
-        <tr><td style="opacity:0.6;padding-right:12px;">Order Date</td><td>${esc(orderDate)}</td></tr>
-        <tr><td style="opacity:0.6;padding-right:12px;">Expected Shipping Date</td><td>${esc(expectedShipDate)}</td></tr>
-        <tr><td style="opacity:0.6;padding-right:12px;">Shipping Details</td><td>Through DHL</td></tr>
-      </table>
-    </div>
-    <p style="font-size:15px;line-height:1.7;color:#221912;">Should you have any questions or need further assistance, please feel free to reach out to us at bnxsaddlery@gmail.com or a message to our Facebook page. We have also attached the saddle quotation for you.</p>
-    <p style="font-size:15px;line-height:1.7;color:#221912;">Once your order has shipped, we will send you tracking information. Keep in mind that the above-mentioned date is only an estimate. Actual delivery timelines may change.</p>
-    <p style="font-size:15px;line-height:1.7;color:#221912;">Thank you for choosing Balius and Xanthus Saddlery. We appreciate your business and look forward to serving you.</p>
-    <p style="font-size:15px;line-height:1.7;color:#221912;">Best regards,<br />Yatika<br />Sales Manager</p>
-    ${trackButton(orderId)}
-  `
+  const orderNo = refOf(orderId, orderNumber)
   return t.sendMail({
     from: `"Balius & Xanthus Saddlery" <${process.env.GMAIL_USER}>`,
     to,
-    subject: `Order Confirmation – ${orderNo}`,
-    html: wrap('Order confirmed.', body),
-    attachments: quotationPdf
-      ? [{ filename: `Saddle-Quotation-${orderNo}.pdf`, content: quotationPdf, contentType: 'application/pdf' }]
+    replyTo: process.env.GMAIL_USER,
+    subject,
+    html: wrap('Order confirmed.', `${html}\n${trackButton(orderId)}`),
+    attachments: buildSheetPdf
+      ? [{ filename: `Custom-Build-Sheet-${orderNo}.pdf`, content: buildSheetPdf, contentType: 'application/pdf' }]
       : [],
   })
 }
 
 /** A message from the workshop, shown in the customer's order thread. */
-export async function sendOrderMessageEmail({ to, customerName, orderId, body }) {
+export async function sendOrderMessageEmail({ to, customerName, orderId, orderNumber, body }) {
   const t = getTransporter()
   if (!t) {
     throw new Error('Email not configured (missing GMAIL_USER/GMAIL_APP_PASSWORD)')
@@ -174,32 +150,32 @@ export async function sendOrderMessageEmail({ to, customerName, orderId, body })
     <p style="font-size:15px;line-height:1.7;color:#221912;">Hi ${esc(customerName)},</p>
     <p style="font-size:15px;line-height:1.7;color:#221912;">We have a message for you about your order:</p>
     <div style="background:#EAE0CF;border-left:3px solid #B08637;padding:12px 16px;margin:16px 0;font-size:15px;line-height:1.7;color:#221912;white-space:pre-wrap;">${esc(body)}</div>
-    <p style="font-size:13px;color:#8A5A34;font-family:'Courier New',monospace;">Order ${orderId.slice(0, 8).toUpperCase()}</p>
+    <p style="font-size:13px;color:#8A5A34;font-family:'Courier New',monospace;">Order ${refOf(orderId, orderNumber)}</p>
     ${trackButton(orderId)}
   `
   return t.sendMail({
     from: `"Balius & Xanthus Saddlery" <${process.env.GMAIL_USER}>`,
     to,
-    subject: `A message about your saddle order ${orderId.slice(0, 8).toUpperCase()}`,
+    subject: `A message about your saddle order ${refOf(orderId, orderNumber)}`,
     html: wrap('A message from the workshop.', html),
   })
 }
 
 /** Sent the moment an order is placed, so the customer always has their order link. */
-export async function sendOrderReceivedEmail({ to, customerName, orderId }) {
+export async function sendOrderReceivedEmail({ to, customerName, orderId, orderNumber }) {
   const t = getTransporter()
   if (!t) throw new Error('Email not configured (missing GMAIL_USER/GMAIL_APP_PASSWORD)')
   const html = `
     <p style="font-size:15px;line-height:1.7;color:#221912;">Hi ${esc(customerName)},</p>
     <p style="font-size:15px;line-height:1.7;color:#221912;">Thank you — we have your saddle order. We will confirm every detail with you within two business days; nothing is charged yet.</p>
     <p style="font-size:15px;line-height:1.7;color:#221912;">Need to change something? Open your order page and send us a message, or just reply to this email.</p>
-    <p style="font-size:13px;color:#8A5A34;font-family:'Courier New',monospace;">Order ${orderId.slice(0, 8).toUpperCase()}</p>
+    <p style="font-size:13px;color:#8A5A34;font-family:'Courier New',monospace;">Order ${refOf(orderId, orderNumber)}</p>
     ${trackButton(orderId)}`
   return t.sendMail({
     from: `"Balius & Xanthus Saddlery" <${process.env.GMAIL_USER}>`,
     to,
     replyTo: process.env.GMAIL_USER,
-    subject: `We received your saddle order ${orderId.slice(0, 8).toUpperCase()}`,
+    subject: `We received your saddle order ${refOf(orderId, orderNumber)}`,
     html: wrap('Your order is in.', html),
   })
 }
@@ -228,13 +204,13 @@ export async function sendOrderLinksEmail({ to, orders }) {
 }
 
 /** Heads-up to the workshop inbox when a customer writes in from their order page. */
-export async function sendCustomerMessageAlert({ customerName, orderId, body }) {
+export async function sendCustomerMessageAlert({ customerName, orderId, orderNumber, body }) {
   const t = getTransporter()
   if (!t) return null
   return t.sendMail({
     from: `"Balius & Xanthus Saddlery" <${process.env.GMAIL_USER}>`,
     to: process.env.GMAIL_USER,
-    subject: `New customer message — order ${orderId.slice(0, 8).toUpperCase()}`,
+    subject: `New customer message — order ${refOf(orderId, orderNumber)}`,
     html: wrap(
       'New customer message.',
       `<p style="font-size:15px;color:#221912;"><strong>${esc(customerName)}</strong> wrote:</p><div style="background:#EAE0CF;border-left:3px solid #B08637;padding:12px 16px;font-size:15px;line-height:1.7;color:#221912;white-space:pre-wrap;">${esc(body)}</div><p style="font-size:13px;color:#8A5A34;">Reply from the admin panel → Orders → this order.</p>`,

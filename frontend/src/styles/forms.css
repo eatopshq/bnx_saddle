@@ -193,3 +193,18 @@ button.bnx-header__utility-link[aria-expanded='true'] {
   .bnx-searchform { flex-wrap: wrap; }
   .bnx-searchform .bnx-button { width: 100%; justify-content: center; }
 }
+
+/* Payment method chooser (checkout) */
+.bnx-pay { border: 0; margin: 8px 0 4px; padding: 0; display: grid; gap: 10px; min-width: 0; }
+.bnx-pay legend { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; opacity: .8; padding: 0 0 8px; }
+.bnx-pay__opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid rgba(128,128,128,.4); border-radius: 10px; cursor: pointer; }
+.bnx-pay__opt.is-selected { border-color: var(--antique-brass, #b08d4a); box-shadow: 0 0 0 1px var(--antique-brass, #b08d4a); }
+.bnx-pay__opt input { width: 20px; height: 20px; accent-color: var(--antique-brass, #b08d4a); flex: none; }
+.bnx-pay__opt span { display: grid; }
+.bnx-pay__opt small { opacity: .7; font-size: 12px; }
+.bnx-pay__note { font-size: 12px; opacity: .75; margin: 2px 0 0; }
+
+/* Radios must beat the generic "every input is full-width" form rules above */
+body .bnx-pay .bnx-pay__opt input[type='radio'] { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; flex: none; border-radius: 50%; }
+body .bnx-pay .bnx-pay__opt { box-sizing: border-box; width: 100%; }
+body .bnx-pay .bnx-pay__opt span { flex: 1; min-width: 0; }

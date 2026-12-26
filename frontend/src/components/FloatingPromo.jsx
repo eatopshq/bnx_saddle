@@ -37,10 +37,15 @@ export default function FloatingPromo() {
 
   return (
     <aside className={`bnx-promo ${visible ? 'is-visible' : ''}`} aria-label="Build your saddle">
-      <StitchMark className="bnx-promo__mark" />
-      <Link to="/build" tabIndex={visible ? 0 : -1}>
-        <strong>Design your saddle</strong>
-        <span>28–31 day builds</span>
+      <Link to="/build" className="bnx-promo__link" tabIndex={visible ? 0 : -1}>
+        <span className="bnx-promo__icon"><StitchMark className="bnx-promo__mark" /></span>
+        <span className="bnx-promo__text">
+          <strong>Design your saddle</strong>
+          <small>28–31 day builds</small>
+        </span>
+        <svg className="bnx-promo__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
       </Link>
       <button type="button" className="bnx-promo__close" onClick={close} aria-label="Dismiss" tabIndex={visible ? 0 : -1}>
         &times;

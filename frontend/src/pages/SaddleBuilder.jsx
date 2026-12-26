@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Header, Footer, Button } from '../components/index.js'
+import PhotoPicker, { MAX_PHOTOS } from '../components/PhotoPicker.jsx'
 import SaddlePreview from '../components/SaddlePreview.jsx'
 import { fetchBuilderConfig, rememberOrder, submitCustomOrder } from '../lib/api.js'
 import { formatMoney } from '../lib/pricing.js'
@@ -104,7 +105,7 @@ function Swatch({ option, selected, onPick }) {
   )
 }
 
-function StepBlock({ step, styleId, value, onChange }) {
+function StepBlock({ step, styleId, value, onChange, photos, onPhotos }) {
   const options = optionsFor(step, styleId)
   return (
     <div className="bnx-qstep">
@@ -127,6 +128,7 @@ function StepBlock({ step, styleId, value, onChange }) {
               onClick={() => onChange(o.value)}
             >
               {o.value}
+              {o.price ? <small className="bnx-chip__price"> +{formatMoney(o.price)}</small> : null}
             </button>
           ))}
         </div>
@@ -186,6 +188,10 @@ function StepBlock({ step, styleId, value, onChange }) {
           aria-label={step.label}
         />
       )}
+
+      {step.photos && (
+        <PhotoPicker photos={photos || []} onChange={onPhotos} label={step.photos === 'tooling' ? 'Add tooling reference photos' : 'Add photos'} />
+      )}
     </div>
   )
 }
@@ -197,10 +203,12 @@ export default function SaddleBuilder() {
   const [attempt, setAttempt] = useState(0)
   const [selections, setSelections] = useState({})
   const [page, setPage] = useState(0)
-  const [contact, setContact] = useState({ name: '', email: '', phone: '', address: '' })
+  const [photos, setPhotos] = useState({})
+  const [contact, setContact] = useState({ name: '', email: '', phone: '', address: '', postalCode: '' })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [trackPath, setTrackPath] = useState('')
+  const [orderNumber, setOrderNumber] = useState('')
   const [error, setError] = useState('')
   const topRef = useRef(null)
   const sendingRef = useRef(false)
@@ -320,9 +328,12 @@ export default function SaddleBuilder() {
         email: contact.email,
         phone: contact.phone.trim(),
         address: contact.address.trim(),
+        postalCode: contact.postalCode.trim(),
+        images: Object.entries(photos).flatMap(([section, list]) => list.map((p) => ({ section, data: p.url }))),
         build: { styleId: style.id, selections },
       })
       setTrackPath(created?.order?.trackPath || '')
+      setOrderNumber(created?.order?.orderNumber || '')
       if (created?.order?.trackPath) rememberOrder(created.order.trackPath, `${style.name} saddle`)
       setSubmitted(true)
       try {
@@ -394,7 +405,7 @@ export default function SaddleBuilder() {
 
             {submitted ? (
               <div className="bnx-builder__done">
-                <div className="bnx-builder__eyebrow">Build brief received</div>
+                <div className="bnx-builder__eyebrow">Build brief received{orderNumber ? ` · Order ${orderNumber}` : ''}</div>
                 <h1>Thank you — your {style.name} saddle is in.</h1>
                 <p>
                   We will confirm every detail by email within two business days, then send build-journal photos as your saddle
@@ -418,6 +429,8 @@ export default function SaddleBuilder() {
                     styleId={style.id}
                     value={selections[step.id]}
                     onChange={(v) => setValue(step.id, v)}
+                    photos={photos[step.photos]}
+                    onPhotos={(list) => setPhotos((p) => ({ ...p, [step.photos]: list }))}
                   />
                 ))}
 
@@ -481,6 +494,7 @@ export default function SaddleBuilder() {
                   <input className="bnx-field" type="email" required placeholder="Email" value={contact.email} onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))} />
                   <input className="bnx-field" type="tel" required pattern="[0-9+()\-\s.]{7,}" title="Enter a valid phone number (at least 7 digits)" autoComplete="tel" placeholder="Phone / WhatsApp" value={contact.phone} onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))} />
                   <input className="bnx-field" type="text" required minLength={8} autoComplete="street-address" placeholder="Full shipping address (street, city, country)" value={contact.address} onChange={(e) => setContact((c) => ({ ...c, address: e.target.value }))} />
+                  <input className="bnx-field" type="text" required minLength={3} maxLength={12} autoComplete="postal-code" placeholder="ZIP / Postal code" value={contact.postalCode} onChange={(e) => setContact((c) => ({ ...c, postalCode: e.target.value }))} />
                   <p className="bnx-builder__fine">
                     Submitting this sends us your build brief — nothing is charged now. We confirm every detail and the final price
                     with you by email before we begin.

@@ -250,3 +250,29 @@ label,
     padding: 12px 6px 12px 0;
   }
 }
+
+/* ── iPhone navbar: solid bar, notch-safe, nothing peeking above it ── */
+.bnx-header {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0); /* own layer: stops text flickering above/through a sticky bar on iOS */
+}
+
+@media (max-width: 767px) {
+  .bnx-header {
+    flex-wrap: nowrap;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-left: max(var(--gutter-mobile), env(safe-area-inset-left));
+    padding-right: max(var(--gutter-mobile), env(safe-area-inset-right));
+  }
+
+  .bnx-header__burger { margin-left: auto; }
+
+  .bnx-header__mobile-nav {
+    position: relative;
+    z-index: 49;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}

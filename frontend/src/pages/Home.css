@@ -1,5 +1,5 @@
 .bnx-page {
-  overflow-x: hidden;
+  /* `clip` (not `hidden`) so the sticky header keeps working on iOS Safari */
   overflow-x: clip;
 }
 

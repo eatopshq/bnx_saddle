@@ -1,14 +1,14 @@
 import { builderConfig } from '../data/builderConfig.js'
 
-export const getStyle = (id) => builderConfig.styles.find((s) => s.id === id)
+export const getStyle = (id, config = builderConfig) => config.styles.find((s) => s.id === id)
 
 export function optionsFor(step, styleId) {
   return step.optionsByStyle?.[styleId] || step.options || []
 }
 
 /** Steps that apply to this style and are visible given the current selections. */
-export function visibleSteps(styleId, selections = {}) {
-  return builderConfig.steps.filter((s) => {
+export function visibleSteps(styleId, selections = {}, config = builderConfig) {
+  return config.steps.filter((s) => {
     if (s.only && !s.only.includes(styleId)) return false
     if (s.except && s.except.includes(styleId)) return false
     if (s.showWhen && selections[s.showWhen.id] !== s.showWhen.equals) return false
@@ -17,14 +17,14 @@ export function visibleSteps(styleId, selections = {}) {
 }
 
 /** Validates a submitted build and recomputes its price. Never trusts client prices. */
-export function evaluateBuild(styleId, rawSelections) {
-  const style = getStyle(styleId)
+export function evaluateBuild(styleId, rawSelections, config = builderConfig) {
+  const style = getStyle(styleId, config)
   if (!style) return { error: 'Unknown saddle style.' }
   const selections = rawSelections && typeof rawSelections === 'object' ? rawSelections : {}
 
   const lines = []
   let total = style.basePrice
-  for (const step of visibleSteps(styleId, selections)) {
+  for (const step of visibleSteps(styleId, selections, config)) {
     const raw = selections[step.id]
     const value = typeof raw === 'string' ? raw.trim() : ''
     if (step.input === 'text' || step.input === 'textarea') {

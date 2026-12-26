@@ -99,6 +99,53 @@ export async function generateQuotationPdf({ orderId, customerName, itemDescript
   return collect(doc)
 }
 
+/** The "Custom Build Sheet": every specification of the saddle, for the customer to check and approve. */
+export async function generateBuildSheetPdf({ orderRef, customerName, orderDate, summaryLines, amount, readyWindow, shipping }) {
+  const doc = new PDFDocument({ size: 'A4', margin: 50 })
+  doc.font('Helvetica-Bold').fontSize(20).fillColor(BRAND.espresso).text('Balius & Xanthus Saddlery')
+  doc.font('Helvetica').fontSize(9).fillColor(BRAND.brass).text('INDIA', { characterSpacing: 0.5 })
+  doc.moveDown(1.2)
+  doc.font('Helvetica-Bold').fontSize(16).fillColor(BRAND.espresso).text('Custom Build Sheet')
+  doc.moveDown(0.3)
+  doc.font('Helvetica').fontSize(10).fillColor(BRAND.tan)
+  doc.text(`Order No.: ${orderRef}`)
+  doc.text(`Date: ${orderDate}`)
+  doc.text(`Prepared for: ${customerName}`)
+  doc.moveDown(1)
+
+  let y = doc.y
+  doc.moveTo(50, y).lineTo(545, y).strokeColor(BRAND.hairline).stroke()
+  y += 10
+  for (const line of summaryLines) {
+    const i = line.indexOf(':')
+    const label = i > 0 ? line.slice(0, i) : ''
+    const value = i > 0 ? line.slice(i + 1).trim() : line
+    const h = Math.max(doc.heightOfString(value, { width: 330 }), 14)
+    if (y + h > 720) {
+      doc.addPage()
+      y = 50
+    }
+    doc.font('Helvetica-Bold').fontSize(9).fillColor(BRAND.tan).text(label.toUpperCase(), 50, y + 1, { width: 150 })
+    doc.font('Helvetica').fontSize(10.5).fillColor(BRAND.espresso).text(value, 215, y, { width: 330 })
+    y += h + 9
+    doc.moveTo(50, y - 4).lineTo(545, y - 4).strokeColor(BRAND.hairline).stroke()
+  }
+  y += 8
+  doc.font('Helvetica-Bold').fontSize(9).fillColor(BRAND.tan).text('SHIPPING', 50, y, { width: 150 })
+  doc.font('Helvetica').fontSize(10.5).fillColor(BRAND.espresso).text(shipping, 215, y, { width: 330 })
+  y += 20
+  doc.font('Helvetica-Bold').fontSize(9).fillColor(BRAND.tan).text('READY', 50, y, { width: 150 })
+  doc.font('Helvetica').fontSize(10.5).fillColor(BRAND.espresso).text(readyWindow, 215, y, { width: 330 })
+  y += 20
+  doc.font('Helvetica-Bold').fontSize(9).fillColor(BRAND.tan).text('TOTAL', 50, y, { width: 150 })
+  doc.font('Helvetica-Bold').fontSize(12).fillColor(BRAND.espresso).text(money(amount), 215, y, { width: 330 })
+
+  doc.font('Helvetica').fontSize(9).fillColor(BRAND.tan)
+  doc.text('Please check every detail and reply to the confirmation email with any changes, or "Approved" to begin production.', 50, 730, { width: 495, align: 'center' })
+  doc.text('bnxsaddlery@gmail.com  ·  +91-8853418666', 50, 760, { width: 495, align: 'center' })
+  return collect(doc)
+}
+
 /** A standalone, line-itemized invoice for anything not tied to a catalog SKU. */
 export async function generateInvoicePdf({ invoiceNumber, customerName, customerEmail, date, items, notes }) {
   const { doc, grandTotal } = renderLineItemDocument({

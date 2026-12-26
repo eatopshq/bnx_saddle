@@ -28,6 +28,7 @@ import AdminOrders from './admin/AdminOrders.jsx'
 import AdminOrderDetail from './admin/AdminOrderDetail.jsx'
 import AdminNewsletter from './admin/AdminNewsletter.jsx'
 import AdminInvoices from './admin/AdminInvoices.jsx'
+import AdminPricing from './admin/AdminPricing.jsx'
 import Search from './pages/Search.jsx'
 import Account from './pages/Account.jsx'
 
@@ -64,6 +65,7 @@ export default function App() {
         <Route path="products/:sku" element={<AdminProductForm />} />
         <Route path="newsletter" element={<AdminNewsletter />} />
         <Route path="invoices" element={<AdminInvoices />} />
+        <Route path="pricing" element={<AdminPricing />} />
         <Route path="blog" element={<AdminBlog />} />
         <Route path="reviews" element={<AdminReviews />} />
       </Route>

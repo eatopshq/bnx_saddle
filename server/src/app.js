@@ -18,6 +18,7 @@ import adminContentRouter from './routes/adminContent.js'
 import adminNewsletterRouter from './routes/adminNewsletter.js'
 import adminInvoicesRouter from './routes/adminInvoices.js'
 import adminUploadsRouter from './routes/adminUploads.js'
+import adminBuilderRouter from './routes/adminBuilder.js'
 
 const app = express()
 
@@ -49,6 +50,7 @@ app.use('/api/admin/orders', adminOrdersRouter)
 app.use('/api/admin/newsletter', adminNewsletterRouter)
 app.use('/api/admin/invoices', adminInvoicesRouter)
 app.use('/api/admin/uploads', adminUploadsRouter)
+app.use('/api/admin/builder', adminBuilderRouter)
 app.use('/api/admin/content', adminContentRouter)
 
 app.use((req, res) => {

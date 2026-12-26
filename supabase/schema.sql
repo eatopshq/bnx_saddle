@@ -31,8 +31,11 @@ create table if not exists products (
 );
 
 -- ── Orders (one row per custom saddle build) ───────────────────────────
+create sequence if not exists order_number_seq start 1;
+
 create table if not exists orders (
   id              uuid primary key default gen_random_uuid(),
+  order_number    text not null unique default ('BX-' || to_char(now(), 'YY') || '-' || lpad(nextval('order_number_seq')::text, 5, '0')),
   customer_name   text not null,
   customer_email  text not null,
   phone           text,

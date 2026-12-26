@@ -1,9 +1,11 @@
 .bnx-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(234, 224, 207, 0.94);
-  backdrop-filter: blur(6px);
+  /* Opaque: page text must never show through the bar (iOS rubber-banding, blur quirks) */
+  background: var(--rawhide);
+  padding-top: max(16px, env(safe-area-inset-top));
   border-bottom: 1px solid var(--hairline);
   padding: 16px var(--gutter-mobile);
   display: flex;

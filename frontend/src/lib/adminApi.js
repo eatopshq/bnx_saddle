@@ -43,8 +43,11 @@ export const advanceStage = (id, stage, note, photo) =>
   request(`/api/admin/orders/${id}/stage`, { method: 'POST', body: JSON.stringify({ stage, note, photo }) })
 export const shipOrder = (id, trackingId, carrier) =>
   request(`/api/admin/orders/${id}/ship`, { method: 'POST', body: JSON.stringify({ trackingId, carrier }) })
-export const sendOrderConfirmation = (id) =>
-  request(`/api/admin/orders/${id}/confirm`, { method: 'POST' })
+export const getConfirmationDefaults = (id) => request(`/api/admin/orders/${id}/confirm`)
+export const previewOrderConfirmation = (id, options) =>
+  request(`/api/admin/orders/${id}/confirm`, { method: 'POST', body: JSON.stringify({ ...options, preview: true }) })
+export const sendOrderConfirmation = (id, options) =>
+  request(`/api/admin/orders/${id}/confirm`, { method: 'POST', body: JSON.stringify(options || {}) })
 
 // Newsletter
 export const listNewsletterSubscribers = () => request('/api/admin/newsletter')
@@ -111,3 +114,9 @@ export async function uploadImage(file) {
   const data = await request('/api/admin/uploads', { method: 'POST', body: JSON.stringify({ image, name: file.name }) })
   return data.url
 }
+
+// Custom saddle builder pricing
+export const getBuilderPricing = () => request('/api/admin/builder')
+export const saveBuilderPricing = (overrides) =>
+  request('/api/admin/builder', { method: 'PUT', body: JSON.stringify({ overrides }) })
+export const resetBuilderPricing = () => request('/api/admin/builder', { method: 'DELETE' })

@@ -66,25 +66,49 @@
   box-shadow: var(--shadow-sm) !important;
 }
 
-.bnx-button--link {
+/* Text-style link: no pill chrome, just an underline that slides in on hover */
+.bnx-button.bnx-button--link {
+  position: relative;
   background: none;
-  padding: 0;
+  box-shadow: none;
+  padding: 4px 0;
   border-radius: 0;
   color: var(--antique-brass);
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 13px;
+  gap: 6px;
+  transform: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.bnx-button--link:hover {
+.bnx-button.bnx-button--link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0.14em; /* matches the trailing letter-spacing */
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-hover) var(--ease-standard);
+}
+
+.bnx-button.bnx-button--link:hover,
+.bnx-button.bnx-button--link:focus-visible {
+  background: none;
+  box-shadow: none;
+  transform: none;
   color: var(--antique-brass-hover);
 }
 
-/* Links styled as buttons: keep the text readable on hover (global a:hover recolours links) */
-a.bnx-button--dark:hover,
-a.bnx-button--brass:hover {
-  color: var(--rawhide);
+.bnx-button.bnx-button--link:hover::after,
+.bnx-button.bnx-button--link:focus-visible::after {
+  transform: scaleX(1);
 }
 
-a.bnx-button--rawhide:hover {
-  color: var(--rawhide);
+.bnx-button.bnx-button--link:focus-visible {
+  outline: 2px solid var(--buckstitch-teal);
+  outline-offset: 4px;
+  border-radius: 2px;
 }

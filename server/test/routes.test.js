@@ -65,7 +65,7 @@ test('admin can log in (and a wrong password cannot)', async () => {
 let orderId
 test('builder order: stored with server-computed amount, style and stage event', async () => {
   const build = validBuild('lightweight', { tackset: 'Yes', rearCinch: 'Yes', lining: 'Real wool lining', lettering: '<img src=x onerror=alert(1)>' })
-  const res = await post('/api/orders', { name: ' Rider One ', email: ' rider@example.com ', phone: '+1 555 0100', address: '1 Main St, Austin, Texas', build, brief: 'Hi there', price: 1, quoted_price: 1 })
+  const res = await post('/api/orders', { name: ' Rider One ', email: ' rider@example.com ', phone: '+1 555 0100', address: '1 Main St, Austin, Texas', postalCode: '78701', build, brief: 'Hi there', price: 1, quoted_price: 1 })
   assert.equal(res.status, 201)
   const { order } = await json(res)
   orderId = order.id
@@ -82,7 +82,7 @@ test('builder order: stored with server-computed amount, style and stage event',
 })
 
 test('builder order: client cannot set status, price or sku', async () => {
-  const res = await post('/api/orders', { name: 'X', email: 'x@example.com', phone: '555 0100 123', address: '1 Main St, Austin', build: validBuild('diamond'), status: 'shipped', sku: 'HACK', quoted_price: 1 })
+  const res = await post('/api/orders', { name: 'X', email: 'x@example.com', phone: '555 0100 123', address: '1 Main St, Austin', postalCode: '78701', build: validBuild('diamond'), status: 'shipped', sku: 'HACK', quoted_price: 1 })
   const { order } = await json(res)
   const row = db.tables.orders.find((o) => o.id === order.id)
   assert.equal(row.status, 'received')
@@ -95,19 +95,27 @@ test('builder order: phone number and shipping address are required', async () =
   assert.equal((await post('/api/orders', base)).status, 400)
   assert.equal((await post('/api/orders', { ...base, phone: '123', address: '1 Main St, Austin' })).status, 400)
   assert.equal((await post('/api/orders', { ...base, phone: '555 0100 123', address: 'TX' })).status, 400)
+  assert.equal((await post('/api/orders', { ...base, phone: '555 0100 123', address: '1 Main St, Austin' })).status, 400) // no ZIP
+  assert.equal((await post('/api/orders', { ...base, phone: '555 0100 123', address: '1 Main St, Austin', postalCode: '!!' })).status, 400)
   assert.equal(db.tables.orders.length, before)
+  const ok = await post('/api/orders', { ...base, phone: '555 0100 123', address: '1 Main St, Austin', postalCode: 'sw1a 1aa', paymentMethod: 'razorpay' })
+  assert.equal(ok.status, 201)
+  const okId = (await json(ok)).order.id
+  const row = db.tables.orders.find((o) => o.id === okId)
+  assert.match(row.customer_address, /ZIP \/ Postal code: SW1A 1AA/)
+  assert.match(row.brief, /Preferred payment method: Razorpay/)
 })
 
 test('builder order: invalid choice is a 400 and nothing is stored', async () => {
   const before = db.tables.orders.length
   const bad = validBuild('square', { seat: '99"' })
-  assert.equal((await post('/api/orders', { name: 'X', email: 'x@example.com', phone: '555 0100 123', address: '1 Main St, Austin', build: bad })).status, 400)
+  assert.equal((await post('/api/orders', { name: 'X', email: 'x@example.com', phone: '555 0100 123', address: '1 Main St, Austin', postalCode: '78701', build: bad })).status, 400)
   assert.equal(db.tables.orders.length, before)
 })
 
 test('builder order: an identical resubmission is not stored twice, a different one is', async () => {
   const build = validBuild('classic-round', { buckstitch: 'Red' })
-  const payload = { name: 'Dup Tester', email: 'dup@example.com', phone: '555 0100 123', address: '1 Main St, Austin', build }
+  const payload = { name: 'Dup Tester', email: 'dup@example.com', phone: '555 0100 123', address: '1 Main St, Austin', postalCode: '78701', build }
   const [a, b] = await Promise.all([post('/api/orders', payload), post('/api/orders', payload)].map((p) => p.then(json)))
   const stored = db.tables.orders.filter((o) => o.customer_email === 'dup@example.com')
   assert.ok(stored.length <= 2) // both requests raced before either was stored
@@ -202,6 +210,25 @@ test('admin can correct customer details and the order amount', async () => {
   const confirm = await post(`/api/admin/orders/${orderId}/confirm`, {}, { admin: true })
   assert.equal(confirm.status, 400) // needs an expected ship date
   assert.match((await json(confirm)).error, /shipping date/i)
+})
+
+test('confirmation email: pre-filled from the order, previewable, validated', async () => {
+  const defaults = await json(await get(`/api/admin/orders/${orderId}/confirm`, { admin: true }))
+  assert.equal(defaults.defaults.firstName, 'Rider')
+  assert.equal(defaults.defaults.amount, 925.5)
+  assert.ok(defaults.defaults.summaryLines[0].startsWith('Saddle model:'))
+  assert.ok(defaults.defaults.summaryLines.some((l) => /^Seat/i.test(l)))
+
+  const bad = await post(`/api/admin/orders/${orderId}/confirm`, { preview: true, readyFrom: '2027-01-19', readyTo: '2027-01-10' }, { admin: true })
+  assert.equal(bad.status, 400)
+
+  const ok = await post(`/api/admin/orders/${orderId}/confirm`, { preview: true, readyFrom: '2027-01-19', readyTo: '2027-01-26', paymentMethod: 'PayPal', amount: 775 }, { admin: true })
+  assert.equal(ok.status, 200)
+  const mail = await json(ok)
+  assert.match(mail.subject, /^Order Confirmation – /)
+  assert.match(mail.text, /payment of \$775\.00 \(USD\), received via PayPal/)
+  assert.match(mail.text, /between 19 Jan 2027 and 26 Jan 2027/)
+  assert.match(mail.text, /Approved/)
 })
 
 // ── Blog ────────────────────────────────────────────────────────────────
@@ -366,4 +393,55 @@ test('config sanity: every group referenced by a step exists, every option list 
   }
   const ids = builderConfig.steps.map((s) => s.id)
   assert.equal(new Set(ids).size, ids.length)
+})
+
+test('pricing admin: needs login; edits change what customers see and what orders cost; reset restores', async () => {
+  assert.equal((await get('/api/admin/builder')).status, 401)
+  assert.equal((await call('PUT', '/api/admin/builder', { overrides: {} })).status, 401)
+
+  const current = await json(await get('/api/admin/builder', { admin: true }))
+  assert.ok(current.base.styles.length > 0 && current.base.steps.length > 0)
+
+  const edit = { styles: {}, options: { tackset: { Yes: { price: 80 } } } }
+  const saved = await call('PUT', '/api/admin/builder', { overrides: edit }, { admin: true })
+  assert.equal(saved.status, 200)
+
+  const live = await json(await get('/api/builder/config'))
+  const yes = live.steps.find((s) => s.id === 'tackset').options.find((o) => o.value === 'Yes')
+  assert.equal(yes.price, 80)
+
+  const build = validBuild('lightweight', { tackset: 'Yes', rearCinch: 'Yes', lining: 'Real wool lining' })
+  const res = await post('/api/orders', { name: 'Pricing Tester', email: 'pt@example.com', phone: '+1 555 0100', address: '1 Main St, Austin, Texas', postalCode: '78701', build })
+  assert.equal(res.status, 201)
+  const { order } = await json(res)
+  assert.equal(db.tables.orders.find((o) => o.id === order.id).quoted_price, 925) // 900 + (80 - 55)
+
+  assert.equal((await call('DELETE', '/api/admin/builder', undefined, { admin: true })).status, 200)
+  const back = await json(await get('/api/builder/config'))
+  assert.equal(back.steps.find((s) => s.id === 'tackset').options.find((o) => o.value === 'Yes').price, 55)
+})
+
+test('pricing admin: rejects bad prices, unknown ids, and hiding a default', async () => {
+  const put = (overrides) => call('PUT', '/api/admin/builder', { overrides }, { admin: true })
+  assert.equal((await put({ options: { tackset: { Yes: { price: -5 } } } })).status, 400)
+  assert.equal((await put({ options: { tackset: { Yes: { price: 'abc' } } } })).status, 400)
+  const step = builderConfig.steps.find((s) => s.default && s.options && s.input !== 'text')
+  assert.equal((await put({ options: { [step.id]: { [step.default]: { hidden: true } } } })).status, 400)
+  assert.equal((await put({ custom: { tackset: [{ value: 'Extra', price: 10 }] } })).status, 200) // cards/chips can take new options
+  const cfg = await json(await get('/api/builder/config'))
+  assert.ok(cfg.steps.find((s) => s.id === 'tackset').options.some((o) => o.value === 'Extra'))
+  await call('DELETE', '/api/admin/builder', undefined, { admin: true })
+})
+
+test('order photos: only clean JPEGs, at most five, nothing with markup', async () => {
+  const jpeg = (extra = '') => 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from(extra), Buffer.from([0xff, 0xd9])]).toString('base64')
+  const base = { name: 'P', email: 'p@example.com', phone: '555 0100 123', address: '1 Main St, Austin', postalCode: '78701', build: validBuild('diamond') }
+  const send = (images) => post('/api/orders', { ...base, images })
+  const before = db.tables.orders.length
+  assert.equal((await send(Array(6).fill({ section: 'notes', data: jpeg() }))).status, 400)
+  assert.equal((await send([{ section: 'notes', data: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=' }])).status, 400)
+  assert.equal((await send([{ section: 'notes', data: 'data:image/jpeg;base64,' + Buffer.from('<script>alert(1)</script>').toString('base64') }])).status, 400)
+  assert.equal((await send([{ section: 'notes', data: jpeg('<script>alert(1)</script>') }])).status, 400)
+  assert.equal((await send([{ section: 'notes', data: jpeg('x'.repeat(500 * 1024)) }])).status, 400)
+  assert.equal(db.tables.orders.length, before)
 })

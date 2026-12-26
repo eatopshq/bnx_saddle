@@ -4,7 +4,8 @@ import { requireAdmin } from '../lib/adminAuth.js'
 import { STAGE_KEYS, stageLabel } from '../lib/stages.js'
 import { sendStageUpdateEmail, sendShippedEmail, sendOrderConfirmationEmail, sendOrderMessageEmail } from '../lib/mailer.js'
 import { isMissingTable, MIGRATION_HINT } from '../lib/db.js'
-import { generateQuotationPdf } from '../lib/pdf.js'
+import { generateBuildSheetPdf } from '../lib/pdf.js'
+import { confirmationDefaults, cleanConfirmationOptions, renderConfirmation, formatDay, orderRefOf, PAYMENT_METHODS } from '../lib/confirmation.js'
 
 const PHOTO_BUCKET = 'order-photos'
 
@@ -112,6 +113,7 @@ router.post('/:id/stage', async (req, res) => {
       stage,
       note,
       orderId: order.id,
+      orderNumber: order.order_number,
     })
     emailResult = { sent: true }
     await db.from('order_stage_events').update({ emailed_at: new Date().toISOString() }).eq('id', event.id)
@@ -153,6 +155,7 @@ router.post('/:id/ship', async (req, res) => {
       trackingId,
       carrier,
       orderId: order.id,
+      orderNumber: order.order_number,
     })
     emailResult = { sent: true }
     if (event) await db.from('order_stage_events').update({ emailed_at: new Date().toISOString() }).eq('id', event.id)
@@ -163,56 +166,65 @@ router.post('/:id/ship', async (req, res) => {
   res.json({ trackingId, email: emailResult })
 })
 
-// Send the order-confirmation email (with attached saddle-quotation PDF).
-// Admin-triggered rather than automatic on order creation: a custom order
-// doesn't have a firm price or expected ship date until staff have reviewed
-// it, and both are required for the confirmation the client asked for.
+// Order-confirmation email. Everything is filled in from the order; the admin
+// only adjusts a few fields (ship window, payment, sender…) in the form.
+//   GET  /:id/confirm            -> the pre-filled form values
+//   POST /:id/confirm {…, preview: true} -> rendered preview, nothing sent
+//   POST /:id/confirm {…}        -> sends it, with the build-sheet PDF attached
+router.get('/:id/confirm', async (req, res) => {
+  const db = requireSupabase(res)
+  if (!db) return
+  const { data: order, error } = await db.from('orders').select('*').eq('id', req.params.id).maybeSingle()
+  if (error) return res.status(500).json({ error: error.message })
+  if (!order) return res.status(404).json({ error: 'Order not found' })
+  res.json({ defaults: confirmationDefaults(order), paymentMethods: PAYMENT_METHODS, alreadySentAt: order.confirmation_sent_at || null })
+})
+
 router.post('/:id/confirm', async (req, res) => {
   const db = requireSupabase(res)
   if (!db) return
   const { data: order, error: orderError } = await db.from('orders').select('*').eq('id', req.params.id).maybeSingle()
   if (orderError) return res.status(500).json({ error: orderError.message })
   if (!order) return res.status(404).json({ error: 'Order not found' })
-  if (order.quoted_price == null) {
-    return res.status(400).json({ error: 'Set an order amount before sending the confirmation email' })
-  }
-  if (!order.expected_ship_date) {
-    return res.status(400).json({ error: 'Set an expected shipping date before sending the confirmation email' })
-  }
 
-  const orderNo = order.id.slice(0, 8).toUpperCase()
-  const builderStyle = /Custom barrel saddle builder — (.+)/.exec(order.brief || '')?.[1]?.trim()
-  const itemDescription = order.sku
-    ? `${order.sku}${order.discipline ? ` — ${order.discipline} saddle` : ''}`
-    : builderStyle
-      ? `Custom barrel saddle — ${builderStyle}`
-      : order.discipline
-        ? `Custom ${order.discipline} saddle`
-        : 'Custom saddle order'
-  const orderDate = new Date(order.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
-  const expectedShipDate = new Date(order.expected_ship_date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  const { options, error: invalid } = cleanConfirmationOptions(order, req.body || {})
+  if (invalid) return res.status(400).json({ error: invalid })
+  const mail = renderConfirmation(order, options)
+  if (req.body?.preview) return res.json({ subject: mail.subject, html: mail.html, text: mail.text, to: order.customer_email })
 
   let emailResult = { sent: false }
   try {
-    const quotationPdf = await generateQuotationPdf({
-      orderId: orderNo,
+    const orderDate = new Date(order.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    const buildSheetPdf = await generateBuildSheetPdf({
+      orderRef: orderRefOf(order),
       customerName: order.customer_name,
-      itemDescription,
-      price: order.quoted_price,
       orderDate,
+      summaryLines: options.summaryLines,
+      amount: options.amount,
+      shipping: options.shipping,
+      readyWindow:
+        options.readyFrom === options.readyTo
+          ? `By ${formatDay(options.readyFrom)}`
+          : `${formatDay(options.readyFrom)} – ${formatDay(options.readyTo)}`,
     })
     await sendOrderConfirmationEmail({
       to: order.customer_email,
-      customerName: order.customer_name,
       orderId: order.id,
-      itemDescription,
-      price: order.quoted_price,
-      orderDate,
-      expectedShipDate,
-      quotationPdf,
+      orderNumber: order.order_number,
+      subject: mail.subject,
+      html: mail.html,
+      buildSheetPdf,
     })
     emailResult = { sent: true }
-    await db.from('orders').update({ confirmation_sent_at: new Date().toISOString() }).eq('id', order.id)
+    // Keep the order record in step with what the customer was told.
+    await db
+      .from('orders')
+      .update({
+        confirmation_sent_at: new Date().toISOString(),
+        quoted_price: options.amount,
+        expected_ship_date: options.readyFrom,
+      })
+      .eq('id', order.id)
   } catch (err) {
     emailResult = { sent: false, error: err.message }
   }
@@ -236,7 +248,7 @@ router.post('/:id/messages', async (req, res) => {
   const body = typeof req.body?.body === 'string' ? req.body.body.trim() : ''
   if (!body) return res.status(400).json({ error: 'Write a message first.' })
   if (body.length > 2000) return res.status(400).json({ error: 'Messages are limited to 2000 characters.' })
-  const { data: order, error: orderError } = await db.from('orders').select('id, customer_name, customer_email').eq('id', req.params.id).maybeSingle()
+  const { data: order, error: orderError } = await db.from('orders').select('id, order_number, customer_name, customer_email').eq('id', req.params.id).maybeSingle()
   if (orderError) return res.status(500).json({ error: orderError.message })
   if (!order) return res.status(404).json({ error: 'Order not found' })
 
@@ -247,7 +259,7 @@ router.post('/:id/messages', async (req, res) => {
   let email = { sent: false }
   if (req.body?.notify !== false) {
     try {
-      await sendOrderMessageEmail({ to: order.customer_email, customerName: order.customer_name, orderId: order.id, body })
+      await sendOrderMessageEmail({ to: order.customer_email, customerName: order.customer_name, orderId: order.id, orderNumber: order.order_number, body })
       await db.from('order_messages').update({ emailed_at: new Date().toISOString() }).eq('id', message.id)
       email = { sent: true }
     } catch (err) {

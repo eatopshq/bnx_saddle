@@ -30,7 +30,7 @@ router.post('/lookup', rateLimit({ windowMs: 60 * 60 * 1000, max: 6 }), async (r
   }
   const { data: orders } = await db
     .from('orders')
-    .select('id, status')
+    .select('id, status, order_number')
     .ilike('customer_email', email)
     .order('created_at', { ascending: false })
     .limit(10)
@@ -38,7 +38,7 @@ router.post('/lookup', rateLimit({ windowMs: 60 * 60 * 1000, max: 6 }), async (r
     try {
       await sendOrderLinksEmail({
         to: email,
-        orders: orders.map((o) => ({ id: o.id, ref: o.id.slice(0, 8).toUpperCase(), label: stageLabel(o.status) })),
+        orders: orders.map((o) => ({ id: o.id, ref: o.order_number || o.id.slice(0, 8).toUpperCase(), label: stageLabel(o.status) })),
       })
     } catch (err) {
       console.error('[track] could not email order links:', err.message)
@@ -68,7 +68,7 @@ router.get('/:id', rateLimit({ windowMs: 60 * 1000, max: 60 }), async (req, res)
   res.set('Cache-Control', 'no-store')
   res.json({
     order: {
-      ref: order.id.slice(0, 8).toUpperCase(),
+      ref: order.order_number || order.id.slice(0, 8).toUpperCase(),
       customerName: order.customer_name,
       status: order.status,
       statusLabel: stageLabel(order.status),
@@ -101,7 +101,7 @@ router.post('/:id/messages', rateLimit({ windowMs: 10 * 60 * 1000, max: 12 }), a
   const { data, error } = await db.from('order_messages').insert({ order_id: order.id, sender: 'customer', body }).select('id, sender, body, created_at').single()
   if (error) return res.status(400).json({ error: error.message })
 
-  sendCustomerMessageAlert({ customerName: order.customer_name, orderId: order.id, body }).catch(() => {})
+  sendCustomerMessageAlert({ customerName: order.customer_name, orderId: order.id, orderNumber: order.order_number, body }).catch(() => {})
   res.status(201).json({ message: data })
 })
 

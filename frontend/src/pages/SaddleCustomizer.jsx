@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
+import PhotoPicker from '../components/PhotoPicker.jsx'
 import { Header, Footer, ImageSlot, Button } from '../components/index.js'
 import { useProducts } from '../lib/useProducts.js'
 import { rememberOrder, submitCustomOrder } from '../lib/api.js'
@@ -18,10 +19,12 @@ export default function SaddleCustomizer() {
 
   const [stepIndex, setStepIndex] = useState(0)
   const [selections, setSelections] = useState({})
-  const [contact, setContact] = useState({ name: '', email: '', phone: '', address: '', note: '' })
+  const [photos, setPhotos] = useState([])
+  const [contact, setContact] = useState({ name: '', email: '', phone: '', address: '', postalCode: '', payment: 'paypal', note: '' })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [trackPath, setTrackPath] = useState('')
+  const [orderNumber, setOrderNumber] = useState('')
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -88,12 +91,16 @@ export default function SaddleCustomizer() {
         email: contact.email,
         phone: contact.phone.trim(),
         address: contact.address.trim(),
+        postalCode: contact.postalCode.trim(),
+        paymentMethod: contact.payment,
+        images: photos.map((p) => ({ section: 'order', data: p.url })),
         discipline: product.discipline,
         sku: product.sku,
         brief,
         selections,
       })
       setTrackPath(created?.order?.trackPath || '')
+      setOrderNumber(created?.order?.orderNumber || '')
       if (created?.order?.trackPath) rememberOrder(created.order.trackPath, product.name)
       setSubmitted(true)
     } catch (err) {
@@ -211,6 +218,7 @@ export default function SaddleCustomizer() {
 
                 {submitted ? (
                   <div className="bnx-customizer__confirm">
+                    {orderNumber && <strong style={{ display: 'block', marginBottom: 6 }}>Order {orderNumber}</strong>}
                     Thanks — your build brief for the {product.name} is in. We confirm within two business days and
                     email you as your saddle moves through each stage of the build.
                     {trackPath && (
@@ -278,12 +286,24 @@ export default function SaddleCustomizer() {
                         value={contact.address}
                         onChange={(e) => setContact((c) => ({ ...c, address: e.target.value }))}
                       />
+
+                      <input className="bnx-field" type="text" required minLength={3} maxLength={12} autoComplete="postal-code" placeholder="ZIP / Postal code" value={contact.postalCode} onChange={(e) => setContact((c) => ({ ...c, postalCode: e.target.value }))} />                  <fieldset className="bnx-pay">
+                    <legend>Payment method</legend>
+                    {[['paypal', 'PayPal', 'Pay in USD with PayPal or a card.'], ['razorpay', 'Razorpay', 'Cards, UPI and net banking.']].map(([id, label, hint]) => (
+                      <label key={id} className={`bnx-pay__opt ${contact.payment === id ? 'is-selected' : ''}`}>
+                        <input type="radio" name="payment" value={id} checked={contact.payment === id} onChange={() => setContact((c) => ({ ...c, payment: id }))} />
+                        <span><b>{label}</b><small>{hint}</small></span>
+                      </label>
+                    ))}
+                    <p className="bnx-pay__note">You won&rsquo;t be charged now. We&rsquo;ll send a secure payment link after confirming your order.</p>
+                  </fieldset>
                       <textarea
                         rows="3"
                         placeholder="Anything else about your horse or your ride? (optional)"
                         value={contact.note}
                         onChange={(e) => setContact((c) => ({ ...c, note: e.target.value }))}
                       />
+                      <PhotoPicker photos={photos} onChange={setPhotos} label="Add reference photos (optional)" />
                       {error && <div className="bnx-customizer__error">{error}</div>}
 
                       <div className="bnx-customizer__nav">

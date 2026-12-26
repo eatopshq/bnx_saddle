@@ -48,7 +48,7 @@ test('orders: rejects missing / malformed contact details', async () => {
 })
 
 test('orders: tampered builder submissions are rejected', async () => {
-  const good = { name: 'T', email: 't@example.com', phone: '+1 555 0100', address: '1 Main St, Austin, USA' }
+  const good = { name: 'T', email: 't@example.com', phone: '+1 555 0100', address: '1 Main St, Austin, USA', postalCode: '78701' }
   const cases = [
     { styleId: 'nope', selections: {} },
     { styleId: 'square', selections: {} },

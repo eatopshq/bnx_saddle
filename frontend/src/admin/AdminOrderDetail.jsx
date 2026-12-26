@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getAdminOrder, advanceStage, shipOrder, updateOrder, sendOrderConfirmation, listOrderMessages, sendOrderMessage } from '../lib/adminApi.js'
+import { getAdminOrder, advanceStage, shipOrder, listOrderMessages, sendOrderMessage } from '../lib/adminApi.js'
 import { STAGES, nextStage, stageLabel } from './stageMeta.js'
+import BriefView from './BriefView.jsx'
+import ConfirmationEmail from './ConfirmationEmail.jsx'
 import { useConfirm } from './ConfirmDialog.jsx'
 import './admin.css'
 
@@ -32,17 +34,6 @@ export default function AdminOrderDetail() {
   const [shipBusy, setShipBusy] = useState(false)
   const [shipMessage, setShipMessage] = useState('')
 
-  const [customerName, setCustomerName] = useState('')
-  const [customerEmail, setCustomerEmail] = useState('')
-  const [phone, setPhone] = useState('')
-  const [discipline, setDiscipline] = useState('')
-  const [skuValue, setSkuValue] = useState('')
-  const [address, setAddress] = useState('')
-  const [expectedShipDate, setExpectedShipDate] = useState('')
-  const [quotedPrice, setQuotedPrice] = useState('')
-  const [detailsBusy, setDetailsBusy] = useState(false)
-  const [detailsMessage, setDetailsMessage] = useState('')
-
   const [messages, setMessages] = useState([])
   const [messagesNeedMigration, setMessagesNeedMigration] = useState(false)
   const [draft, setDraft] = useState('')
@@ -51,7 +42,7 @@ export default function AdminOrderDetail() {
   const [msgNote, setMsgNote] = useState('')
 
   const [confirm, confirmDialog] = useConfirm()
-  const [confirmBusy, setConfirmBusy] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [confirmMessage, setConfirmMessage] = useState('')
 
   function load() {
@@ -60,14 +51,6 @@ export default function AdminOrderDetail() {
         setOrder(data.order)
         setEvents(data.events || [])
         setStageChoice(nextStage(data.order.status) || data.order.status)
-        setCustomerName(data.order.customer_name || '')
-        setCustomerEmail(data.order.customer_email || '')
-        setPhone(data.order.phone || '')
-        setDiscipline(data.order.discipline || '')
-        setSkuValue(data.order.sku || '')
-        setAddress(data.order.customer_address || '')
-        setExpectedShipDate(data.order.expected_ship_date || '')
-        setQuotedPrice(data.order.quoted_price != null ? String(data.order.quoted_price) : '')
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
@@ -144,56 +127,6 @@ export default function AdminOrderDetail() {
     }
   }
 
-  async function handleSaveDetails(e) {
-    e.preventDefault()
-    const ok = await confirm({
-      title: 'Save order details?',
-      message: 'This overwrites the customer, address, amount and shipping date on this order.',
-      confirmLabel: 'Save details',
-    })
-    if (!ok) return
-    setDetailsBusy(true)
-    setDetailsMessage('')
-    try {
-      await updateOrder(id, {
-        customer_name: customerName,
-        customer_email: customerEmail,
-        phone: phone || null,
-        discipline: discipline || null,
-        sku: skuValue || null,
-        customer_address: address || null,
-        expected_ship_date: expectedShipDate || null,
-        quoted_price: quotedPrice === '' ? null : Number(quotedPrice),
-      })
-      setDetailsMessage('Saved.')
-      await load()
-    } catch (err) {
-      setDetailsMessage(err.message)
-    } finally {
-      setDetailsBusy(false)
-    }
-  }
-
-  async function handleSendConfirmation() {
-    const ok = await confirm({
-      title: order.confirmation_sent_at ? 'Re-send the order confirmation?' : 'Send the order confirmation?',
-      message: `Emails ${order.customer_email} with the saddle-quotation PDF attached.`,
-      confirmLabel: 'Send email',
-    })
-    if (!ok) return
-    setConfirmBusy(true)
-    setConfirmMessage('')
-    try {
-      const result = await sendOrderConfirmation(id)
-      setConfirmMessage(result.email.sent ? 'Confirmation emailed, with quotation PDF attached.' : `Not sent (${result.email.error || 'not configured'}).`)
-      await load()
-    } catch (err) {
-      setConfirmMessage(err.message)
-    } finally {
-      setConfirmBusy(false)
-    }
-  }
-
   async function handleShip(e) {
     e.preventDefault()
     if (!trackingId.trim()) return
@@ -229,7 +162,10 @@ export default function AdminOrderDetail() {
           <Link to="/admin/orders" className="bnx-admin-back" aria-label="Back to orders" title="Back to orders">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
           </Link>
-          <h1>{order.customer_name}</h1>
+          <div>
+            <h1>{order.customer_name}</h1>
+            <span className="bnx-admin__orderno">{order.order_number || order.id.slice(0, 8).toUpperCase()}</span>
+          </div>
         </div>
       </div>
 
@@ -264,8 +200,16 @@ export default function AdminOrderDetail() {
               <span>{order.sku || '—'}</span>
             </div>
             <div className="bnx-order-detail__field">
+              <span>Order amount</span>
+              <span>{order.quoted_price != null ? `$${Number(order.quoted_price).toFixed(2)}` : '—'}</span>
+            </div>
+            <div className="bnx-order-detail__field">
+              <span>Order placed</span>
+              <span>{new Date(order.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+            </div>
+            <div className="bnx-order-detail__brief">
               <span>Brief</span>
-              <span>{order.brief || '—'}</span>
+              <BriefView brief={order.brief} />
             </div>
             <div className="bnx-order-detail__field">
               <span>Current stage</span>
@@ -340,53 +284,15 @@ export default function AdminOrderDetail() {
 
         <div>
           <div className="bnx-order-detail__panel">
-            <h3>Order details</h3>
-            <form className="bnx-admin-form" onSubmit={handleSaveDetails}>
-              <label>
-                Customer name
-                <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
-              </label>
-              <label>
-                Email
-                <input type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} required />
-              </label>
-              <label>
-                Phone
-                <input value={phone} onChange={(e) => setPhone(e.target.value)} />
-              </label>
-              <label>
-                Discipline
-                <input value={discipline} onChange={(e) => setDiscipline(e.target.value)} placeholder="e.g. barrel" />
-              </label>
-              <label>
-                Product code (SKU)
-                <input value={skuValue} onChange={(e) => setSkuValue(e.target.value)} placeholder="Leave blank for a custom build" />
-              </label>
-              <label>
-                Shipping address
-                <textarea rows={2} value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, city, state/province, postal code, country" />
-              </label>
-              <label>
-                Expected shipping date
-                <input type="date" value={expectedShipDate} onChange={(e) => setExpectedShipDate(e.target.value)} />
-              </label>
-              <label>
-                Order amount (USD)
-                <input type="number" step="0.01" min="0" value={quotedPrice} onChange={(e) => setQuotedPrice(e.target.value)} placeholder="e.g. 725.00" />
-              </label>
-              <button className="bnx-admin-btn" type="submit" disabled={detailsBusy}>
-                {detailsBusy ? 'Saving…' : 'Save details'}
-              </button>
-              {detailsMessage && <div style={{ fontSize: '13px', opacity: 0.75 }}>{detailsMessage}</div>}
-            </form>
-            <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid var(--hairline-soft)' }}>
-              <button className="bnx-admin-btn bnx-admin-btn--secondary" type="button" onClick={handleSendConfirmation} disabled={confirmBusy}>
-                {confirmBusy ? 'Sending…' : order.confirmation_sent_at ? 'Re-send order confirmation' : 'Send order confirmation'}
+            <h3>Order confirmation</h3>
+            <div>
+              <button className="bnx-admin-btn bnx-admin-btn--secondary" type="button" onClick={() => setConfirmOpen(true)}>
+                {order.confirmation_sent_at ? 'Re-send order confirmation' : 'Prepare order confirmation'}
               </button>
               <div style={{ fontSize: '13px', opacity: 0.75, marginTop: '8px' }}>
                 {order.confirmation_sent_at
                   ? `Last sent ${new Date(order.confirmation_sent_at).toLocaleString()}.`
-                  : 'Requires an order amount and expected shipping date. Emails the customer with a saddle-quotation PDF attached.'}
+                  : 'Opens the email pre-filled from this order — adjust the shipping window or payment, preview it, and send with the Custom Build Sheet attached.'}
               </div>
               {confirmMessage && <div style={{ fontSize: '13px', opacity: 0.75, marginTop: '4px' }}>{confirmMessage}</div>}
             </div>
@@ -439,6 +345,17 @@ export default function AdminOrderDetail() {
           </div>
         </div>
       </div>
+      {confirmOpen && (
+        <ConfirmationEmail
+          orderId={id}
+          onClose={() => setConfirmOpen(false)}
+          onSent={(msg) => {
+            setConfirmOpen(false)
+            setConfirmMessage(msg)
+            load()
+          }}
+        />
+      )}
       {confirmDialog}
     </div>
   )
