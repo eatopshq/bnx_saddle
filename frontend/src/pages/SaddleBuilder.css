@@ -157,7 +157,7 @@
 
 .bnx-builder__grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   align-items: start;
 }
@@ -585,6 +585,20 @@
   padding-top: 8px;
 }
 
+.bnx-builder__nav--step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 0;
+}
+
+.bnx-builder__nav--step .bnx-button {
+  width: 100%;
+  justify-content: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
 .bnx-builder__nav .bnx-button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -674,61 +688,182 @@
   opacity: 0.8;
 }
 
-/* ── Mobile: compact sticky preview + total bar ── */
+/* ── Mobile: total bar at the bottom; the saddle + breakdown open in a sheet ── */
+.bnx-builder__bar {
+  display: none;
+}
+
+.bnx-builder__main,
+.bnx-builder__grid > * {
+  min-width: 0;
+}
+
 @media (max-width: 959px) {
+  .bnx-builder {
+    overflow-x: clip;
+    padding-bottom: 120px;
+  }
+
   .bnx-builder__grid {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 0;
   }
 
-  .bnx-builder__aside {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    flex-direction: row;
-    gap: 8px;
-    padding: 8px 0;
-    background: var(--rawhide);
+  .bnx-builder__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    box-sizing: border-box;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--leather-espresso);
+    color: var(--rawhide);
+    border-top: 2px solid var(--antique-brass);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.25);
   }
 
-  .bnx-builder__aside .bnx-builder__card {
-    flex: 1;
+  .bnx-builder__bar-total {
+    display: grid;
+    line-height: 1.15;
     min-width: 0;
-    padding: 8px 12px;
-    box-shadow: var(--shadow-sm);
+    flex: 1;
   }
 
-  .bnx-builder__card-head .bnx-builder__eyebrow,
+  .bnx-builder__bar-total small {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .bnx-builder__bar-total strong {
+    font-family: var(--font-display);
+    font-size: 24px;
+  }
+
+  .bnx-builder__bar button {
+    flex: none;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--antique-brass);
+    background: var(--antique-brass);
+    color: var(--leather-espresso);
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* The saddle sticks under the site header while you scroll: image only, centred, full width */
+  .bnx-builder__aside {
+    order: -1;
+    position: sticky;
+    top: var(--bnx-header-h, 72px);
+    z-index: 30;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0 0 20px calc(50% - 50vw);
+    padding: 4px 16px;
+    align-items: center;
+    background: var(--rawhide);
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+
+  .bnx-builder__aside > .bnx-builder__card {
+    width: 100%;
+  }
+
+  .bnx-builder__aside > .bnx-builder__total,
+  .bnx-builder__aside .bnx-builder__card-head,
   .bnx-builder__aside .bnx-builder__fine,
-  .bnx-builder__ref,
-  .bnx-builder__total ul,
-  .bnx-builder__total .bnx-linkbtn {
+  .bnx-builder__aside .bnx-builder__ref {
     display: none;
   }
 
-  .bnx-builder__style {
-    font-size: 15px;
-    margin: 0;
+  .bnx-builder__aside > .bnx-builder__card {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
   }
 
-  .bnx-builder__preview {
-    max-width: 150px;
-    margin: 0 auto;
+  .bnx-builder__aside .bnx-builder__preview {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    margin: 0;
     padding: 0;
   }
 
-  .bnx-builder__total {
-    display: flex;
-    align-items: center;
+  .bnx-builder__aside .bnx-builder__preview svg {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    max-height: 16vh;
   }
 
-  .bnx-builder__total-row {
-    flex-direction: column;
+  body:has(.bnx-builder__bar) .bnx-promo {
+    display: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .bnx-builder__bar-lead {
+    font-size: 13px;
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+}
+
+/* Phones: slimmer option boxes that stay easy to read and tap */
+@media (max-width: 639px) {
+  .bnx-optcards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .bnx-optcard {
+    padding: 10px 12px;
     gap: 2px;
+    min-height: 0;
   }
 
-  .bnx-builder__total-row strong {
-    font-size: 28px;
+  .bnx-optcard:hover {
+    transform: none;
   }
+
+  .bnx-optcard__title {
+    font-size: 16px;
+  }
+
+  .bnx-optcard__desc {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .bnx-optcard__price {
+    padding-top: 2px;
+    font-size: 10.5px;
+  }
+
+  .bnx-chip {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+/* The section already pads the page; don't add the container's gutter a second time */
+.bnx-builder .bnx-builder__grid.container {
+  padding-left: 0;
+  padding-right: 0;
 }

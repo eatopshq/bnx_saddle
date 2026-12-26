@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Header, Footer, Button } from '../components/index.js'
-import PhotoPicker, { MAX_PHOTOS } from '../components/PhotoPicker.jsx'
+import PhotoPicker from '../components/PhotoPicker.jsx'
 import SaddlePreview from '../components/SaddlePreview.jsx'
 import { fetchBuilderConfig, rememberOrder, submitCustomOrder } from '../lib/api.js'
 import { formatMoney } from '../lib/pricing.js'
@@ -204,6 +204,17 @@ export default function SaddleBuilder() {
   const [selections, setSelections] = useState({})
   const [page, setPage] = useState(0)
   const [photos, setPhotos] = useState({})
+  // The saddle card sticks just under the site header, whatever height the header has on this device.
+  useEffect(() => {
+    const header = document.querySelector('.bnx-header')
+    if (!header) return
+    const set = () => document.documentElement.style.setProperty('--bnx-header-h', `${header.offsetHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(header)
+    return () => ro.disconnect()
+  }, [])
+
   const [contact, setContact] = useState({ name: '', email: '', phone: '', address: '', postalCode: '' })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -378,6 +389,19 @@ export default function SaddleBuilder() {
 
   const missing = current && !isReview ? missingFor(current) : []
 
+  const stepNav = (
+    <div className="bnx-builder__nav bnx-builder__nav--step">
+      {page > 0 ? (
+        <Button variant="dark" type="button" onClick={() => goTo(page - 1)}>&larr; Back</Button>
+      ) : (
+        <Button variant="dark" to="/build">&larr; Style</Button>
+      )}
+      <Button variant="brass" type="button" disabled={missing.length > 0} onClick={() => goTo(page + 1)}>
+        {page === pages.length - 2 ? 'Review' : 'Continue'} &rarr;
+      </Button>
+    </div>
+  )
+
   return (
     <div className="bnx-page">
       <Header />
@@ -437,16 +461,7 @@ export default function SaddleBuilder() {
                 {missing.length > 0 && (
                   <p className="bnx-builder__hint">Still to choose: {missing.map((s) => s.label.toLowerCase()).join(', ')}.</p>
                 )}
-                <div className="bnx-builder__nav">
-                  {page > 0 ? (
-                    <Button variant="dark" type="button" onClick={() => goTo(page - 1)}>&larr; Back</Button>
-                  ) : (
-                    <Button variant="dark" to="/build">&larr; Change style</Button>
-                  )}
-                  <Button variant="brass" type="button" disabled={missing.length > 0} onClick={() => goTo(page + 1)}>
-                    {page === pages.length - 2 ? 'Review your build' : 'Continue'} &rarr;
-                  </Button>
-                </div>
+                {stepNav}
               </div>
             ) : (
               <div className="bnx-builder__page">
@@ -511,7 +526,7 @@ export default function SaddleBuilder() {
             )}
           </div>
 
-          <aside className="bnx-builder__aside">
+          <aside className="bnx-builder__aside" aria-label="Your saddle and price">
             <div className="bnx-builder__card">
               <div className="bnx-builder__card-head">
                 <div>
@@ -548,6 +563,15 @@ export default function SaddleBuilder() {
             </div>
           </aside>
         </div>
+        {!submitted && (
+          <div className="bnx-builder__bar">
+            <div className="bnx-builder__bar-total">
+              <small>Estimated total</small>
+              <strong>{formatMoney(total)}</strong>
+            </div>
+            <span className="bnx-builder__bar-lead">{style.name}</span>
+          </div>
+        )}
       </section>
 
       <Footer />

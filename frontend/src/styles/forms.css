@@ -208,3 +208,26 @@ button.bnx-header__utility-link[aria-expanded='true'] {
 body .bnx-pay .bnx-pay__opt input[type='radio'] { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; flex: none; border-radius: 50%; }
 body .bnx-pay .bnx-pay__opt { box-sizing: border-box; width: 100%; }
 body .bnx-pay .bnx-pay__opt span { flex: 1; min-width: 0; }
+
+/* Newsletter signup on phones: stack the field and the button so nothing is squeezed or cut off */
+@media (max-width: 520px) {
+  body .bnx-email-capture__form {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+  }
+  body .bnx-email-capture__form input {
+    flex: none;
+    width: 100%;
+    border-right: 1px solid rgba(34, 25, 18, 0.22);
+    border-radius: 999px;
+    padding: 14px 20px;
+    font-size: 16px; /* 16px stops iOS zooming the page on focus */
+  }
+  body .bnx-email-capture__form button {
+    width: 100%;
+    border-radius: 999px;
+    padding: 14px 24px;
+  }
+}
