@@ -515,10 +515,10 @@ export default function SaddleBuilder() {
                     with you by email before we begin.
                   </p>
                   {error && <div className="bnx-builder__error">{error}</div>}
-                  <div className="bnx-builder__nav">
+                  <div className="bnx-builder__nav bnx-builder__nav--step">
                     <Button variant="dark" type="button" onClick={() => goTo(page - 1)}>&larr; Back</Button>
                     <Button variant="brass" type="submit" disabled={submitting || !canSubmit}>
-                      {submitting ? 'Sending…' : 'Send my build brief'}
+                      {submitting ? 'Sending…' : 'Send brief'}
                     </Button>
                   </div>
                 </form>

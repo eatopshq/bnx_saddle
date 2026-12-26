@@ -587,9 +587,13 @@
 
 .bnx-builder__nav--step {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding-top: 0;
+  width: 100%;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .bnx-builder__nav--step .bnx-button {
@@ -597,6 +601,11 @@
   justify-content: center;
   white-space: nowrap;
   box-sizing: border-box;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .bnx-builder__nav .bnx-button:disabled {
@@ -866,4 +875,14 @@
 .bnx-builder .bnx-builder__grid.container {
   padding-left: 0;
   padding-right: 0;
+}
+
+@media (max-width: 420px) {
+  .bnx-builder__nav--step { gap: 8px; }
+  .bnx-builder__nav--step .bnx-button {
+    padding: 12px 8px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    gap: 4px;
+  }
 }
